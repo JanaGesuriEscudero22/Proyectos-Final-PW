@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventario PRO - Gestión de Productos</title>
+    <link rel="stylesheet" href="src/output.css">
+
+    </head>
+
+<body class="bg-gray-100 text-gray-800 font-sans">
+    
+    <header class="bg-gray-700/80 text-white py-4 border-b border-gray-300">
+        <div class="max-w-6xl mx-auto flex justify-between items-center px-6">
+            <h1 class="text-2xl font-bold">Inventario PRO</h1>
+            <nav>
+                <ul class="flex gap-6 text-sm">
+                    <li><a href="Administrador.html" class="underline">Dashboard</a></li>
+                    <li><a href="productosAdmin.html" class="hover:underline">Productos</a></li>
+                    <li><a href="movimientosAdmin.html" class="hover:underline">Movimientos</a></li>
+                    <li><a href="AñadirVentaAdmin.html" class="hover:underline">Gestion de ventas</a></li>
+                    <li><a href="reportesAdmin.html" class="hover:underline">Reportes</a></li>
+                </ul>
+            </nav>
+            <div class="flex gap-2">
+                <ul class="flex gap-6 text-sm">
+                    <li><a href="configuracionAdmin.html" class="border border-white px-4 py-2 rounded-full text-sm hover:bg-white hover:text-gray-700 transition">Configuración</a></li>
+                    <li><a href="PerfilAdmin.html" class="border border-white px-4 py-2 rounded-full text-sm hover:bg-white hover:text-gray-700 transition">Perfil</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <div class="max-w-6xl mx-auto my-12 px-6">
+        
+        <div class="flex justify-between items-center mb-6">
+            <h2 class="text-3xl font-bold text-gray-900">Catálogo de Productos (<span id="contadorProductos">0</span>)</h2>
+            <button id="abrirModalBtn" class="bg-gray-600 text-white px-6 py-2 rounded-lg shadow-md hover:bg-gray-700 transition duration-150 ease-in-out">
+                + Añadir Nuevo Producto
+            </button>
+        </div>
+
+        <div class="bg-white p-6 rounded-lg shadow mb-8 border border-gray-200">
+            <h3 class="text-lg font-semibold mb-4 text-gray-700">Filtros Avanzados y Búsqueda</h3>
+            
+            <div class="grid grid-cols-1 md:grid-cols-6 gap-4">
+                
+                <div class="md:col-span-2">
+                    <label for="search" class="sr-only">Buscar Producto</label>
+                    <input type="text" id="search" placeholder="Buscar por Nombre, SKU o Código de Barras" 
+                            class="w-full border border-gray-300 p-2 rounded-md focus:ring-2 focus:ring-gray-600 focus:border-gray-600">
+                </div>
+                
+                <div>
+                    <select id="filtroCategoria" class="w-full border border-gray-300 p-2 rounded-md bg-white focus:ring-2 focus:ring-gray-600 focus:border-gray-600">
+                        <option value="">Categoría (Todas)</option>
+                        <option value="Ropa">Ropa</option>
+                        <option value="Electrónica">Electrónica</option>
+                        <option value="Papelería">Papelería</option>
+                        <option value="Hogar">Hogar</option>
+                    </select>
+                </div>
+
+                <div>
+                    <select id="filtroStock" class="w-full border border-gray-300 p-2 rounded-md bg-white focus:ring-2 focus:ring-gray-600 focus:border-gray-600">
+                        <option value="">Estado Stock</option>
+                        <option value="alto">En stock (Alto)</option>
+                        <option value="advertencia">Advertencia (Medio)</option>
+                        <option value="critico">Crítico (Bajo)</option>
+                        <option value="agotado">Agotado (0)</option>
+                    </select>
+                </div>
+
+                <div>
+                    <select id="filtroProveedor" class="w-full border border-gray-300 p-2 rounded-md bg-white focus:ring-2 focus:ring-gray-600 focus:border-gray-600">
+                        <option value="">Proveedor</option>
+                        <option value="Textiles Sur">Textiles Sur</option>
+                        <option value="Tecno Global">Tecno Global</option>
+                        <option value="OfiMax">OfiMax</option>
+                    </select>
+                </div>
+                
+                <div>
+                    <select id="filtroEstado" class="w-full border border-gray-300 p-2 rounded-md bg-white focus:ring-2 focus:ring-gray-600 focus:border-gray-600">
+                        <option value="">Estado Prod.</option>
+                        <option value="activo">Activo</option>
+                        <option value="inactivo">Inactivo</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg shadow overflow-x-auto border border-gray-200">
+            <table class="min-w-full table-auto text-left whitespace-nowrap">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                    <tr>
+                        <th class="px-6 py-3 text-xs font-medium text-gray-500 uppercase tracking-wider"></th>
+                        <th class="px-6 py-3 text-xs font-medium text-gray-500 uppercase tracking-wider">Código/SKU</th>
+                        <th class="px-6 py-3 text-xs font-medium text-gray-500 uppercase tracking-wider">Producto & Variantes</th>
+                        <th class="px-6 py-3 text-xs font-medium text-gray-500 uppercase tracking-wider">Stock</th>
+                        <th class="px-6 py-3 text-xs font-medium text-gray-500 uppercase tracking-wider">Precio Compra</th>
+                        <th class="px-6 py-3 text-xs font-medium text-gray-500 uppercase tracking-wider">Precio Venta</th>
+                        <th class="px-6 py-3 text-xs font-medium text-gray-500 uppercase tracking-wider">Categoría</th>
+                        <th class="px-6 py-3 text-xs font-medium text-gray-500 uppercase tracking-wider text-center">Estado</th>
+                        <th class="px-6 py-3 text-xs font-medium text-gray-500 uppercase tracking-wider text-center">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="productosTablaBody" class="bg-white divide-y divide-gray-200">
+                    </tbody>
+            </table>
+            
+            <div id="sinResultados" class="hidden text-center p-8 text-gray-500">
+                No se encontraron productos que coincidan con los filtros aplicados.
+            </div>
+        </div>
+        
+        <div class="flex justify-between items-center mt-6 text-sm">
+            <p class="text-gray-600">Mostrando <span id="rangoActual">0</span> productos</p>
+            <div class="flex space-x-2">
+                <button class="px-3 py-1 border rounded hover:bg-gray-200" disabled>Anterior</button>
+                <button class="px-3 py-1 border rounded bg-gray-500 text-white">1</button>
+                <button class="px-3 py-1 border rounded hover:bg-gray-200" disabled>Siguiente</button>
+            </div>
+        </div>
+    </div>
+    
+    <footer class="bg-white border-t border-gray-300 py-8 mt-12">
+        <div class="max-w-6xl mx-auto text-center text-sm text-gray-500">
+            © 2025 Inventario PRO. Todos los derechos reservados.
+        </div>
+    </footer>
+    
+    <div id="modalNuevoProducto" class="fixed inset-0 bg-gray-900 bg-opacity-75 hidden flex items-center justify-center p-4 transition-opacity duration-300 ease-in-out" aria-modal="true" role="dialog" style="opacity: 0;">
+        
+        <div class="bg-white w-full max-w-2xl rounded-lg shadow-2xl transform scale-100 transition-transform duration-300 max-h-[90vh] overflow-y-auto">
+            
+            <div class="flex justify-between items-center border-b pb-3 mb-4 p-6">
+                <h3 class="text-2xl font-bold text-gray-800">Añadir Nuevo Producto</h3>
+                <button id="cerrarModalBtn" type="button" class="text-gray-400 hover:text-gray-600 text-3xl font-light leading-none">
+                    &times;
+                </button>
+            </div>
+
+            <div class="p-6 pt-0">
+                <form id="formularioNuevoProducto" class="space-y-4">
+                    
+                    <h4 class="text-lg font-semibold text-gray-700 border-b pb-1">Identificación y Códigos</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="md:col-span-1">
+                            <label for="nombre" class="block text-sm font-medium text-gray-700">Nombre del Producto*</label>
+                            <input type="text" id="nombre" required class="mt-1 w-full border border-gray-300 p-2 rounded-md focus:ring-2 focus:ring-gray-600 focus:border-gray-600">
+                        </div>
+                        <div>
+                            <label for="sku" class="block text-sm font-medium text-gray-700">Código Interno (SKU)</label>
+                            <input type="text" id="sku" required class="mt-1 w-full border border-gray-300 p-2 rounded-md focus:ring-2 focus:ring-gray-600 focus:border-gray-600">
+                        </div>
+                        <div>
+                            <label for="codigoBarras" class="block text-sm font-medium text-gray-700">Código de Barras</label>
+                            <input type="text" id="codigoBarras" class="mt-1 w-full border border-gray-300 p-2 rounded-md focus:ring-2 focus:ring-gray-600 focus:border-gray-600">
+                        </div>
+                    </div>
+
+    
+                    <h4 class="text-lg font-semibold text-gray-700 border-b pb-1 pt-4">Clasificación</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div>
+                            <label for="categoria" class="block text-sm font-medium text-gray-700">Categoría*</label>
+                            <select id="categoria" required class="mt-1 w-full border border-gray-300 p-2 rounded-md bg-white focus:ring-2 focus:ring-gray-600 focus:border-gray-600">
+                                <option value="">Seleccionar</option>
+                                <option value="Ropa">Ropa</option>
+                                <option value="Electrónica">Electrónica</option>
+                                <option value="Papelería">Papelería</option>
+                                <option value="Hogar">Hogar</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="proveedor" class="block text-sm font-medium text-gray-700">Proveedor</label>
+                            <input type="text" id="proveedor" class="mt-1 w-full border border-gray-300 p-2 rounded-md focus:ring-2 focus:ring-gray-600 focus:border-gray-600">
+                        </div>
+                        <div>
+                            <label for="estado" class="block text-sm font-medium text-gray-700">Estado*</label>
+                            <select id="estado" required class="mt-1 w-full border border-gray-300 p-2 rounded-md bg-white focus:ring-2 focus:ring-gray-600 focus:border-gray-600">
+                                <option value="activo">Activo</option>
+                                <option value="inactivo">Inactivo</option>
+                            </select>
+                        </div>
+                    </div>
+                
+                    <h4 class="text-lg font-semibold text-gray-700 border-b pb-1 pt-4">Precios (Compra, Venta y Promocional)</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div>
+                            <label for="precio_compra" class="block text-sm font-medium text-gray-700">Precio de Compra (Costo)</label>
+                            <input type="number" id="precio_compra" step="0.01" value="0.00" class="mt-1 w-full border border-gray-300 p-2 rounded-md focus:ring-2 focus:ring-gray-600 focus:border-gray-600">
+                        </div>
+                        <div>
+                            <label for="precio_venta" class="block text-sm font-medium text-gray-700">Precio de Venta*</label>
+                            <input type="number" id="precio_venta" step="0.01" required value="0.00" class="mt-1 w-full border border-gray-300 p-2 rounded-md focus:ring-2 focus:ring-gray-600 focus:border-gray-600">
+                        </div>
+                        <div>
+                            <label for="precio_promo" class="block text-sm font-medium text-gray-700">Precio Promocional</label>
+                            <input type="number" id="precio_promo" step="0.01" value="0.00" class="mt-1 w-full border border-gray-300 p-2 rounded-md focus:ring-2 focus:ring-gray-600 focus:border-gray-600">
+                        </div>
+                    </div>
+                    
+                    <h4 class="text-lg font-semibold text-gray-700 border-b pb-1 pt-4">Control de Stock Inicial</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label for="stock_inicial" class="block text-sm font-medium text-gray-700">Stock Inicial*</label>
+                            <input type="number" id="stock_inicial" required value="10" class="mt-1 w-full border border-gray-300 p-2 rounded-md focus:ring-2 focus:ring-gray-600 focus:border-gray-600">
+                            <p class="text-xs text-gray-500 mt-1">Este valor será el primer movimiento de entrada.</p>
+                        </div>
+                        <div>
+                            <label for="stock_minimo" class="block text-sm font-medium text-gray-700">Stock Mínimo (Alerta)</label>
+                            <input type="number" id="stock_minimo" required value="5" class="mt-1 w-full border border-gray-300 p-2 rounded-md focus:ring-2 focus:ring-gray-600 focus:border-gray-600">
+                        </div>
+                    </div>
+
+                    <h4 class="text-lg font-semibold text-gray-700 border-b pb-1 pt-4">Variantes y Multimedia</h4>
+                    <div>
+                        <label for="variantes" class="block text-sm font-medium text-gray-700">Variantes (Talla, Color, etc.)</label>
+                        <input type="text" id="variantes" placeholder="Ej: Talla S, Talla M, Color Rojo" class="mt-1 w-full border border-gray-300 p-2 rounded-md focus:ring-2 focus:ring-gray-600 focus:border-gray-600">
+                        <p class="text-xs text-gray-500 mt-1">Separe las variantes con comas para registrarlas. Cada variante requerirá un SKU único para la gestión de inventario.</p>
+                    </div>
+                    
+                    <div>
+                        <label for="fotografia" class="block text-sm font-medium text-gray-700">Fotografía del Producto (URL)</label>
+                        <input type="url" id="fotografia" placeholder="https://picsum.photos/id/405/600/600" value="https://picsum.photos/id/405/600/600" class="mt-1 w-full border border-gray-300 p-2 rounded-md focus:ring-2 focus:ring-gray-600 focus:border-gray-600">
+                        <p class="text-xs text-gray-500 mt-1">La URL permite adjuntar la fotografía al producto.</p>
+                    </div>
+
+                    <div class="pt-4 flex justify-end space-x-3">
+                        <button type="button" id="cancelarModalBtn" class="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-200 rounded-md hover:bg-gray-300 transition duration-150 ease-in-out">
+                            Cancelar
+                        </button>
+                        <button type="submit" class="px-4 py-2 text-sm font-medium text-white bg-green-600 rounded-md hover:bg-green-700 transition duration-150 ease-in-out">
+                            Guardar Producto
+                        </button>
+                    </div>
+                        
+                </form>
+            </div>
+
+
+        </div>
+    </div>
+    
+    <script>
+        // Simulación de la base de datos de productos
+        let productos = [
+            {
+                id: 1,
+                nombre: "Placa Base Modelo X7",
+                sku: "PLA-7X",
+                codigoBarras: "0000100456",
+                stock: 1,
+                stockMinimo: 5,
+                precioCompra: 80.00,
+                precioVenta: 120.00,
+                precioPromocional: 0.00,
+                categoria: "Electrónica",
+                proveedor: "Tecno Global",
+                estado: "activo",
+                fotografia: "https://picsum.photos/id/1039/50/50",
+                variantes: "N/A"
+            },
+            {
+                id: 2,
+                nombre: "T-Shirt Algodón Azul",
+                sku: "TSH-AZM",
+                codigoBarras: "0000100457",
+                stock: 85,
+                stockMinimo: 10,
+                precioCompra: 5.00,
+                precioVenta: 15.00,
+                precioPromocional: 12.00,
+                categoria: "Ropa",
+                proveedor: "Textiles Sur",
+                estado: "activo",
+                fotografia: "https://picsum.photos/id/1015/50/50",
+                variantes: "Talla S, Talla M, Talla L, Color Rojo" // Múltiples variantes
+            },
+            {
+                id: 3,
+                nombre: "Audífonos Inalámbricos Pro V2",
+                sku: "AUD-V2",
+                codigoBarras: "0000100458",
+                stock: 15,
+                stockMinimo: 20,
+                precioCompra: 30.00,
+                precioVenta: 45.00,
+                precioPromocional: 0.00,
+                categoria: "Electrónica",
+                proveedor: "Tecno Global",
+                estado: "activo",
+                fotografia: "https://picsum.photos/id/1020/50/50",
+                variantes: "Color Negro, Color Blanco"
+            },
+            {
+                id: 4,
+                nombre: "Bolígrafo de Tinta Gel",
+                sku: "BOLI-GEL",
+                codigoBarras: "0000100459",
+                stock: 0,
+                stockMinimo: 5,
+                precioCompra: 1.00,
+                precioVenta: 2.50,
+                precioPromocional: 0.00,
+                categoria: "Papelería",
+                proveedor: "OfiMax",
+                estado: "activo",
+                fotografia: "https://picsum.photos/id/401/50/50",
+                variantes: "Tinta Azul, Tinta Negra"
+            },
+        ];
+
+        // Referencias del DOM
+        const tablaBody = document.getElementById('productosTablaBody');
+        const searchInput = document.getElementById('search');
+        const filtroCategoria = document.getElementById('filtroCategoria');
+        const filtroStock = document.getElementById('filtroStock');
+        const filtroProveedor = document.getElementById('filtroProveedor');
+        const filtroEstado = document.getElementById('filtroEstado');
+        const contadorSpan = document.getElementById('contadorProductos');
+        const sinResultadosDiv = document.getElementById('sinResultados');
+        const rangoActualSpan = document.getElementById('rangoActual');
+        
+        const modal = document.getElementById('modalNuevoProducto');
+        const abrirModalBtn = document.getElementById('abrirModalBtn');
+        const cerrarModalBtn = document.getElementById('cerrarModalBtn');
+        const cancelarModalBtn = document.getElementById('cancelarModalBtn');
+        const formulario = document.getElementById('formularioNuevoProducto');
+        
+        /**
+         * Determina el estado de stock (alto, advertencia, crítico, agotado) y devuelve las clases CSS.
+         */
+        function getStockStatus(stock, stockMinimo) {
+            if (stock === 0) return { texto: 'Agotado', clase: 'bg-red-100 text-red-800' , filtro: 'agotado', stockColor: 'text-red-600 font-semibold' };
+            if (stock <= stockMinimo) return { texto: 'Crítico', clase: 'bg-orange-100 text-orange-800', filtro: 'critico', stockColor: 'text-orange-600 font-semibold' };
+            if (stock <= stockMinimo * 2 && stock > stockMinimo) return { texto: 'Advertencia', clase: 'bg-yellow-100 text-yellow-800', filtro: 'advertencia', stockColor: 'text-yellow-600 font-semibold' };
+            return { texto: 'Alto', clase: 'bg-green-100 text-green-800', filtro: 'alto', stockColor: 'text-green-600 font-semibold' };
+        }
+        
+        /**
+         * Renderiza la tabla de productos con los datos filtrados.
+         * @param {Array} data - Array de productos a mostrar.
+         */
+        function renderTable(data) {
+            tablaBody.innerHTML = '';
+            
+            if (data.length === 0) {
+                sinResultadosDiv.classList.remove('hidden');
+                contadorSpan.textContent = productos.length; // Muestra el total aunque el filtro esté vacío
+                rangoActualSpan.textContent = '0 (filtrados)';
+                return;
+            }
+
+            sinResultadosDiv.classList.add('hidden');
+            
+            data.forEach(producto => {
+                const { stockColor, filtro: stockFiltro } = getStockStatus(producto.stock, producto.stockMinimo);
+                
+                const estadoClase = producto.estado === 'activo' 
+                    ? 'bg-green-100 text-green-700' 
+                    : 'bg-gray-100 text-gray-700';
+                
+                const tienePromocion = producto.precioPromocional > 0 && producto.precioPromocional < producto.precioVenta;
+                
+                const row = document.createElement('tr');
+                row.className = 'hover:bg-gray-50 producto-fila';
+                
+                // Atributos de datos para el filtrado en vivo por JS
+                row.dataset.categoria = producto.categoria;
+                row.dataset.stockestado = stockFiltro;
+                row.dataset.proveedor = producto.proveedor;
+                row.dataset.estado = producto.estado;
+
+                const variantesCount = producto.variantes && producto.variantes !== 'N/A' ? producto.variantes.split(',').length : 0;
+                
+                row.innerHTML = `
+                    <td class="px-6 py-4"><img src="${producto.fotografia}" alt="Producto" class="h-10 w-10 rounded object-cover"></td>
+                    <td class="px-6 py-4 text-sm text-gray-900 font-medium">${producto.sku} <p class="text-xs text-gray-500 mt-0.5">${producto.codigoBarras || 'N/A'}</p></td>
+                    <td class="px-6 py-4 text-sm text-gray-900">${producto.nombre}
+                        ${variantesCount > 0 ? 
+                            `<span class="inline-block px-2 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800 mt-1 cursor-pointer" title="${producto.variantes}">
+                                ${variantesCount} Variantes
+                            </span>` 
+                            : ''
+                        }
+                    </td>
+                    <td class="px-6 py-4 text-sm ${stockColor}">${producto.stock} <p class="text-xs text-gray-500">Mín: ${producto.stockMinimo}</p></td>
+                    <td class="px-6 py-4 text-sm text-gray-700 font-medium">$${producto.precioCompra.toFixed(2)}</td> 
+                    
+                    <td class="px-6 py-4 text-sm font-medium">
+                        $${producto.precioVenta.toFixed(2)}
+                        ${tienePromocion ? `<p class="text-xs text-red-500 font-bold">$${producto.precioPromocional.toFixed(2)} (Promo)</p>` : ''}
+                    </td>
+                    
+                    <td class="px-6 py-4 text-sm text-gray-500">${producto.categoria}</td>
+                    <td class="px-6 py-4 text-sm font-medium text-center">
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${estadoClase} uppercase">
+                            ${producto.estado}
+                        </span>
+                    </td>
+                    <td class="px-6 py-4 text-sm font-medium text-center">
+                        <button class="text-blue-600 hover:text-blue-900 text-sm font-medium">Editar</button>
+                        <button class="text-red-600 hover:text-red-900 ml-3 text-sm font-medium" onclick="eliminarProducto(${producto.id})">Eliminar</button>
+                    </td>
+                `;
+                tablaBody.appendChild(row);
+            });
+            
+            // Actualizar contadores
+            contadorSpan.textContent = productos.length;
+            rangoActualSpan.textContent = data.length === productos.length ? `${data.length}` : `${data.length} (filtrados de ${productos.length})`;
+        }
+        
+        /**
+         * Función principal de filtrado y búsqueda.
+         */
+        function aplicarFiltros() {
+            const query = searchInput.value.toLowerCase().trim();
+            const categoria = filtroCategoria.value;
+            const stock = filtroStock.value;
+            const proveedor = filtroProveedor.value;
+            const estado = filtroEstado.value;
+
+            const productosFiltrados = productos.filter(producto => {
+                const stockEstado = getStockStatus(producto.stock, producto.stockMinimo).filtro;
+                const busquedaBase = `${producto.nombre.toLowerCase()} ${producto.sku.toLowerCase()} ${producto.codigoBarras ? producto.codigoBarras.toLowerCase() : ''}`;
+                
+                // 1. Filtro de Búsqueda de texto
+                const pasaBusqueda = query === '' || busquedaBase.includes(query);
+                
+                // 2. Filtro por Categoría
+                const pasaCategoria = categoria === '' || producto.categoria === categoria;
+                
+                // 3. Filtro por Stock
+                const pasaStock = stock === '' || stockEstado === stock;
+                
+                // 4. Filtro por Proveedor
+                const pasaProveedor = proveedor === '' || producto.proveedor === proveedor;
+
+                // 5. Filtro por Estado (Activo/Inactivo)
+                const pasaEstado = estado === '' || producto.estado === estado;
+
+                return pasaBusqueda && pasaCategoria && pasaStock && pasaProveedor && pasaEstado;
+            });
+
+            renderTable(productosFiltrados);
+        }
+
+        // --- Lógica del Modal ---
+
+        const abrirModal = () => {
+            modal.classList.remove('hidden');
+            // Usamos setTimeout para que la transición de opacidad se aplique correctamente
+            setTimeout(() => modal.style.opacity = '1', 10);
+            document.body.style.overflow = 'hidden'; // Evita scroll de fondo
+        };
+
+        const cerrarModal = () => {
+            modal.style.opacity = '0';
+            // Espera a que termine la transición de opacidad antes de ocultarlo
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                document.body.style.overflow = 'auto'; // Restaura scroll
+                formulario.reset(); // Limpia el formulario al cerrar
+            }, 300); // 300ms es la duración de la transición definida en Tailwind
+        };
+
+        // Event Listeners del Modal
+        abrirModalBtn.addEventListener('click', abrirModal);
+        cerrarModalBtn.addEventListener('click', cerrarModal);
+        cancelarModalBtn.addEventListener('click', cerrarModal);
+
+        // Cerrar al hacer clic fuera del modal
+        modal.addEventListener('click', (e) => {
+            // Asegura que el clic haya sido directamente en el fondo del modal (el elemento 'modal')
+            if (e.target === modal) {
+                cerrarModal();
+            }
+        });
+
+        // Event Listener para guardar el producto
+        formulario.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const nuevoProducto = {
+                id: Date.now(), // ID único basado en el timestamp
+                nombre: document.getElementById('nombre').value.trim(),
+                sku: document.getElementById('sku').value.trim(),
+                codigoBarras: document.getElementById('codigoBarras').value.trim(),
+                
+                // CONTROL DE STOCK INICIAL Y MOVIMIENTOS ASOCIADOS
+                stock: parseInt(document.getElementById('stock_inicial').value),
+                stockMinimo: parseInt(document.getElementById('stock_minimo').value),
+                
+                // ESTABLECER PRECIOS
+                precioCompra: parseFloat(document.getElementById('precio_compra').value),
+                precioVenta: parseFloat(document.getElementById('precio_venta').value),
+                precioPromocional: parseFloat(document.getElementById('precio_promo').value),
+                
+                // DEFINIR CATEGORÍAS Y PROVEEDORES
+                categoria: document.getElementById('categoria').value,
+                proveedor: document.getElementById('proveedor').value.trim(),
+                estado: document.getElementById('estado').value,
+                
+                // AÑADIR CON FOTOGRAFÍA Y VARIANTEs
+                fotografia: document.getElementById('fotografia').value.trim() || 'https://picsum.photos/50/50',
+                variantes: document.getElementById('variantes').value.trim() || 'N/A'
+            };
+
+            // Simulación de "Guardar" y registro del primer movimiento de stock
+            productos.push(nuevoProducto);
+            
+            // En un sistema real, aquí se registraría un movimiento de 'Entrada Inicial'
+            console.log(`[MOVIMIENTO DE STOCK] Producto ${nuevoProducto.sku} - Cantidad: ${nuevoProducto.stock}. Tipo: Stock Inicial.`);
+            
+            aplicarFiltros(); // Re-renderiza la tabla con el nuevo producto
+            cerrarModal();
+            alert(`✅ Producto "${nuevoProducto.nombre}" agregado con éxito.\nStock Inicial registrado: ${nuevoProducto.stock} unidades.`);
+        });
+
+        // --- Lógica de Eliminación (Simulada) ---
+        window.eliminarProducto = (id) => {
+            if (confirm("⚠️ ¿Estás seguro de que deseas eliminar permanentemente este producto y todo su historial de movimientos?")) {
+                productos = productos.filter(p => p.id !== id);
+                aplicarFiltros();
+                alert("🗑️ Producto eliminado correctamente.");
+            }
+        }
+        
+        // --- Lógica de Filtros (Event Listeners) ---
+        searchInput.addEventListener('input', aplicarFiltros);
+        filtroCategoria.addEventListener('change', aplicarFiltros);
+        filtroStock.addEventListener('change', aplicarFiltros);
+        filtroProveedor.addEventListener('change', aplicarFiltros);
+        filtroEstado.addEventListener('change', aplicarFiltros);
+        
+        // Inicialización
+        document.addEventListener('DOMContentLoaded', () => {
+            aplicarFiltros(); // Renderiza la tabla con los productos iniciales al cargar
+        });
+    </script>
+
+</body>
+</html>

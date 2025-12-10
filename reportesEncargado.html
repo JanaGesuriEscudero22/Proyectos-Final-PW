@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventario PRO - Reportes y Estadísticas</title>
+         <link rel="stylesheet" href="src/output.css">
+
+</head>
+<body class="bg-gray-100 text-gray-800 font-sans">
+    
+    <header class="bg-gray-700/80 text-white py-4 border-b border-gray-300">
+        <div class="max-w-6xl mx-auto flex justify-between items-center px-6">
+            <h1 class="text-2xl font-bold">Inventario PRO</h1>
+            <nav>
+           <ul class="flex gap-6 text-sm">
+                    <li><a href="Encargado.html" class="underline">Dashboard</a></li>
+                    <li><a href="productosEncargado.html" class="hover:underline">Productos</a></li>
+                    <li><a href="movimientosEncargado.html" class="hover:underline">Movimientos</a></li>
+                    <li><a href="AñadirVentaEncargado.html" class="hover:underline">Gestion de ventas</a></li>
+                    <li><a href="reportesEncargado.html" class="hover:underline">Reportes</a></li>
+                </ul>
+            </nav>
+            <div class="flex gap-2">
+                 <ul class="flex gap-6 text-sm">
+                <li><a href="PerfilEncargado.html" class="border border-white px-4 py-2 rounded-full text-sm">Perfil</a></li>
+            </ul>
+            </div>
+        </div>
+    </header>
+    
+    <div class="max-w-6xl mx-auto my-12 px-6">
+        <h2 class="text-3xl font-bold text-gray-900 mb-8">Reportes y Estadísticas Clave</h2>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            
+                        <div class="bg-white rounded-lg shadow border border-gray-200 p-6">
+                <h3 class="text-xl font-semibold text-gray-800 mb-4 flex justify-between items-center">
+                    Productos más Vendidos
+                    <span class="text-xs text-blue-600">Historial de Salidas</span>
+                </h3>
+                <ul id="bestSellersList" class="divide-y divide-gray-100">
+                                    </ul>
+            </div>
+            
+                        <div class="bg-white rounded-lg shadow border border-gray-200 p-6">
+                <h3 class="text-xl font-semibold text-gray-800 mb-4">Comparativa de Salidas Mensuales</h3>
+                <ul id="monthlySalesList" class="divide-y divide-gray-100">
+                                    </ul>
+                <div class="mt-4 text-center">
+                    <span class="text-sm text-gray-500">Volumen de unidades vendidas por mes.</span>
+                </div>
+            </div>
+            
+                        <div class="bg-white rounded-lg shadow border border-gray-200 p-6">
+                <h3 class="text-xl font-semibold text-gray-800 mb-4">Estado del Inventario y Rotación</h3>
+                
+                <div class="grid grid-cols-2 gap-4 text-center mb-4">
+                    <div class="p-3 bg-red-100 border border-red-300 rounded-lg">
+                        <p class="text-4xl font-bold text-red-600" id="criticalStockCount">0</p>
+                        <p class="text-xs text-red-700">Productos Agotados</p>
+                    </div>
+                    <div class="p-3 bg-yellow-100 border border-yellow-300 rounded-lg">
+                        <p class="text-4xl font-bold text-yellow-600" id="lowStockCount">0</p>
+                        <p class="text-xs text-yellow-700">Stock Mínimo o Crítico</p>
+                    </div>
+                </div>
+
+                <h4 class="text-sm font-medium text-gray-700 mt-6 mb-2">Rotación de Inventario (Concepto)</h4>
+                <p class="text-sm text-gray-500">Métrica que mide la eficiencia del stock. Cálculo: **Costo de Bienes Vendidos / Inventario Promedio**.</p>
+            </div>
+
+                        <div class="bg-white rounded-lg shadow border border-gray-200 p-6 lg:col-span-2">
+                <h3 class="text-xl font-semibold text-gray-800 mb-4">Proyección de Compra Sugerida 🛒</h3>
+                <ul id="lowStockList" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                    </ul>
+                <p class="text-xs text-gray-500 mt-4">Sugerencia calculada: (Stock Mínimo - Stock Actual) + 10 unidades extra.</p>
+            </div>
+
+                        <div class="bg-white rounded-lg shadow border border-gray-200 p-6 flex flex-col justify-between">
+                <h3 class="text-xl font-semibold text-gray-800 mb-4">Descargar Inventario</h3>
+                <p class="text-sm text-gray-600 mb-4">Genera un documento con la lista completa de productos y su stock actual.</p>
+                <div class="space-y-3">
+                    <a href="#" onclick="alert('Descarga de Excel simulada.')" class="w-full inline-block text-center px-4 py-2 text-sm font-medium text-green-700 bg-green-100 border border-green-300 rounded-md hover:bg-green-200 transition">
+                        Descargar Inventario (Excel)
+                    </a>
+                    <a href="#" onclick="alert('Descarga de PDF simulada.')" class="w-full inline-block text-center px-4 py-2 text-sm font-medium text-red-700 bg-red-100 border border-red-300 rounded-md hover:bg-red-200 transition">
+                        Descargar Inventario (PDF)
+                    </a>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+    
+    <footer class="bg-white border-t border-gray-300 py-8 mt-12">
+        <div class="max-w-6xl mx-auto text-center text-sm text-gray-500">
+            © 2025 Inventario PRO. Todos los derechos reservados.
+        </div>
+    </footer>
+
+<script>
+    // --- SIMULACIÓN DE DATOS ---
+    let productos = [
+        { id: 1, nombre: "Placa Base Modelo X7", sku: "PLA-7X", stock: 1, stockMinimo: 5 }, // Stock Bajo
+        { id: 2, nombre: "T-Shirt Algodón Azul", sku: "TSH-AZM", stock: 85, stockMinimo: 10 },
+        { id: 3, nombre: "Audífonos Inalámbricos Pro V2", sku: "AUD-V2", stock: 15, stockMinimo: 20 }, // Stock Bajo
+        { id: 4, nombre: "Bolígrafo de Tinta Gel", sku: "BOLI-GEL", stock: 0, stockMinimo: 5 }, // Agotado
+    ];
+    
+    // Historial de movimientos (es la fuente de datos para los reportes)
+    let movimientos = [
+        // Octubre
+        { id: 101, fecha: new Date('2025-10-20T10:00:00'), productoId: 2, tipo: 'Entrada', cantidad: 50, usuario: 'Admin', destino: 'Almacén Central', stockFinal: 85 },
+        { id: 102, fecha: new Date('2025-10-21T15:30:00'), productoId: 3, tipo: 'Salida', cantidad: 5, usuario: 'Ventas', origen: 'Tienda Principal', stockFinal: 15 },
+        { id: 103, fecha: new Date('2025-10-22T09:00:00'), productoId: 2, tipo: 'Salida', cantidad: 10, usuario: 'Ventas', origen: 'Almacén Central', stockFinal: 75 },
+        // Noviembre
+        { id: 104, fecha: new Date('2025-11-01T12:00:00'), productoId: 3, tipo: 'Salida', cantidad: 3, usuario: 'Ventas', origen: 'Tienda Principal', stockFinal: 12 },
+        { id: 105, fecha: new Date('2025-11-15T18:00:00'), productoId: 1, tipo: 'Salida', cantidad: 1, usuario: 'Ventas', origen: 'Almacén Central', stockFinal: 0 },
+        { id: 106, fecha: new Date('2025-11-20T10:00:00'), productoId: 2, tipo: 'Salida', cantidad: 20, usuario: 'Ventas', origen: 'Almacén Central', stockFinal: 55 },
+        // Diciembre
+        { id: 107, fecha: new Date('2025-12-05T10:00:00'), productoId: 3, tipo: 'Salida', cantidad: 10, usuario: 'Ventas', origen: 'Almacén Central', stockFinal: 2 }
+    ];
+    
+    // --- FUNCIONES DE UTILIDAD ---
+    
+    /** Busca un producto por ID y devuelve el objeto. */
+    function getProductoById(id) {
+        return productos.find(p => p.id === parseInt(id));
+    }
+
+    // --- LÓGICA DE REPORTES ---
+
+    /** 1. Reporte de productos más vendidos (Basado en 'Salidas'). */
+    function getBestSellingProducts(limit = 5) {
+        const salidas = movimientos.filter(m => m.tipo === 'Salida');
+        const productSales = salidas.reduce((acc, mov) => {
+            const pId = mov.productoId;
+            acc[pId] = (acc[pId] || 0) + mov.cantidad;
+            return acc;
+        }, {});
+
+        const sortedSales = Object.entries(productSales)
+            .map(([id, totalSold]) => ({
+                producto: getProductoById(parseInt(id)),
+                totalSold: totalSold
+            }))
+            .filter(item => item.producto !== undefined)
+            .sort((a, b) => b.totalSold - a.totalSold);
+
+        return sortedSales.slice(0, limit);
+    }
+
+    /** 2. Comparativa de ventas por mes (Basado en 'Salidas'). */
+    function getMonthlySales() {
+        const monthlySales = movimientos.filter(m => m.tipo === 'Salida').reduce((acc, mov) => {
+            const date = mov.fecha;
+            const monthYear = date.getFullYear() + '-' + (date.getMonth() + 1).toString().padStart(2, '0');
+            acc[monthYear] = (acc[monthYear] || 0) + mov.cantidad;
+            return acc;
+        }, {});
+        
+        const sortedMonthlySales = Object.entries(monthlySales)
+            .map(([monthYear, totalSold]) => ({ monthYear, totalSold }))
+            .sort((a, b) => a.monthYear.localeCompare(b.monthYear));
+
+        return sortedMonthlySales;
+    }
+
+    /** Renderiza la sección completa de reportes. */
+    function renderReports() {
+        // 1. Productos más vendidos
+        const bestSellers = getBestSellingProducts(5);
+        const bestSellersList = document.getElementById('bestSellersList');
+        
+        bestSellersList.innerHTML = bestSellers.length > 0
+            ? bestSellers.map(item => `
+                <li class="flex justify-between py-2 border-b last:border-b-0">
+                    <span class="text-gray-700">${item.producto.nombre}</span>
+                    <span class="font-semibold text-red-600">${item.totalSold} u.</span>
+                </li>
+            `).join('')
+            : '<li class="text-center text-sm text-gray-500 p-2">Aún no hay movimientos de Salida.</li>';
+
+        // 2. Comparativa Mensual
+        const monthlySales = getMonthlySales();
+        const monthlySalesList = document.getElementById('monthlySalesList');
+        
+        monthlySalesList.innerHTML = monthlySales.length > 0
+            ? monthlySales.map(item => {
+                const [year, month] = item.monthYear.split('-');
+                const date = new Date(year, parseInt(month) - 1, 1);
+                const monthName = date.toLocaleDateString('es-ES', { month: 'long', year: 'numeric' });
+                return `
+                    <li class="flex justify-between py-2 border-b last:border-b-0">
+                        <span class="text-gray-700 capitalize">${monthName}</span>
+                        <span class="font-semibold text-blue-600">${item.totalSold} u.</span>
+                    </li>
+                `;
+            }).join('')
+            : '<li class="text-center text-sm text-gray-500 p-2">No hay datos de ventas por mes.</li>';
+        
+        // 3 & 4. Proyección de Compra Sugerida (Basado en stock mínimo) y Alertas
+        const lowStockProducts = productos.filter(p => p.stock > 0 && p.stock < p.stockMinimo);
+        const criticalStockProducts = productos.filter(p => p.stock === 0);
+
+        const lowStockList = document.getElementById('lowStockList');
+        
+        const combinedStockAlerts = [...criticalStockProducts, ...lowStockProducts];
+        
+        lowStockList.innerHTML = combinedStockAlerts.length > 0
+            ? combinedStockAlerts.map(p => {
+                // Fórmula: (Stock Mínimo - Stock Actual) + 10 unidades extra
+                const suggestedOrder = p.stockMinimo - p.stock + 10; 
+                const color = p.stock === 0 ? 'bg-red-50 text-red-800' : 'bg-yellow-50 text-yellow-800';
+                const statusText = p.stock === 0 ? 'AGOTADO' : 'BAJO';
+                return `
+                    <li class="p-3 ${color} rounded-md shadow-sm">
+                        <p class="text-sm font-semibold">${p.nombre} (SKU: ${p.sku})</p>
+                        <p class="text-xs mt-1">Stock: <span class="font-bold">${p.stock}</span> | Mínimo: ${p.stockMinimo} | <span class="font-bold">${statusText}</span></p>
+                        <p class="text-sm text-blue-700 font-bold mt-1">Comprar Sugerido: ${suggestedOrder} unidades</p>
+                    </li>
+                `;
+            }).join('')
+            : '<li class="text-center text-sm text-green-600 p-4 col-span-full">Todo el stock está por encima del nivel mínimo. ✅</li>';
+
+        // Actualizar contadores de alerta de stock
+        const criticalStockCount = document.getElementById('criticalStockCount');
+        const lowStockCount = document.getElementById('lowStockCount');
+
+        if (criticalStockCount) criticalStockCount.textContent = criticalStockProducts.length;
+        // La alerta de Low Stock incluye los productos críticos y los que están cerca.
+        if (lowStockCount) lowStockCount.textContent = lowStockProducts.length + criticalStockProducts.length;
+    }
+
+    // --- INICIALIZACIÓN ---
+    document.addEventListener('DOMContentLoaded', () => {
+        renderReports(); // Renderizar los reportes al cargar la página
+    });
+</script>
+
+</body>
+</html>

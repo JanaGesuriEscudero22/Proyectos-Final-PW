@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventario PRO - Configuración</title>
+    <link rel="stylesheet" href="src/output.css">
+</head>
+<body class="bg-gray-100 text-gray-800 font-sans">
+    <header class="bg-gray-500/80 text-white py-4 border-b border-gray-300">
+        <div class="max-w-6xl mx-auto flex justify-between items-center px-6">
+            <h1 class="text-2xl font-bold">Inventario PRO</h1>
+            <nav>
+                <ul class="flex gap-6 text-sm">
+                    <li><a href="Administrador.html" class="hover:underline">Dashboard</a></li>
+                    <li><a href="productosAdmin.html" class="hover:underline">Productos</a></li>
+                    <li><a href="movimientosAdmin.html" class="hover:underline">Movimientos</a></li>
+                    <li><a href="AñadirVentaAdmin.html" class="hover:underline">Gestion de ventas</a></li>
+                    <li><a href="reportesAdmin.html" class="hover:underline">Reportes</a></li>
+                </ul>
+            </nav>
+            <div class="flex gap-2">
+                 <ul class="flex gap-6 text-sm">
+                    <li><a href="configuracionAdmin.html" class="border border-white px-4 py-2 rounded-full text-sm underline font-bold">Configuración</a></li>
+                    <li><a href="PerfilAdmin.html" class="border border-white px-4 py-2 rounded-full text-sm">Perfil</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+    
+    <div class="max-w-6xl mx-auto my-12 px-6">
+        <h2 class="text-3xl font-bold mb-6 text-gray-900">Configuración General del Sistema</h2>
+        
+        <form class="space-y-8">
+            
+            <div class="bg-white p-6 rounded-lg shadow border border-gray-200">
+                <h3 class="text-xl font-semibold text-gray-800 border-b pb-3 mb-4 flex items-center">
+                    <svg class="w-6 h-6 mr-2 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 4h.01M17 17h.01"></path></svg>
+                    1. Datos de la Tienda
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label for="nombreTienda" class="block text-sm font-medium text-gray-700">Nombre Legal de la Tienda</label>
+                        <input type="text" id="nombreTienda" placeholder="Inventario PRO S.A. de C.V." class="mt-1 block w-full border border-gray-300 rounded-md p-2 focus:ring-gray-500 focus:border-gray-500">
+                    </div>
+                    <div>
+                        <label for="idFiscal" class="block text-sm font-medium text-gray-700">ID Fiscal / RFC / NIT</label>
+                        <input type="text" id="idFiscal" placeholder="RFC123456ABC" class="mt-1 block w-full border border-gray-300 rounded-md p-2 focus:ring-gray-500 focus:border-gray-500">
+                    </div>
+                    <div class="md:col-span-2">
+                        <label for="direccion" class="block text-sm font-medium text-gray-700">Dirección Completa</label>
+                        <input type="text" id="direccion" placeholder="Calle Ejemplo #123, Ciudad, País" class="mt-1 block w-full border border-gray-300 rounded-md p-2 focus:ring-gray-500 focus:border-gray-500">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-white p-6 rounded-lg shadow border border-gray-200">
+                <h3 class="text-xl font-semibold text-gray-800 border-b pb-3 mb-4 flex items-center">
+                    <svg class="w-6 h-6 mr-2 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                    2. Carga de Logotipo
+                </h3>
+                <div class="flex items-center space-x-6">
+                    <div class="shrink-0">
+                        <img id="logoPreview" class="h-16 w-16 object-cover rounded-full border border-gray-300 p-1" src="https://via.placeholder.com/64?text=LOGO" alt="Logo actual">
+                    </div>
+                    <label class="block">
+                        <span class="sr-only">Elegir logo</span>
+                        <input type="file" id="logoUpload" accept="image/*" class="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-gray-50 file:text-gray-700 hover:file:bg-gray-100"/>
+                        <p class="text-xs text-gray-500 mt-2">Formatos: PNG o JPG. Máx. 1MB. Se mostrará en facturas y reportes.</p>
+                    </label>
+                </div>
+            </div>
+            
+            <div class="bg-white p-6 rounded-lg shadow border border-gray-200">
+                <h3 class="text-xl font-semibold text-gray-800 border-b pb-3 mb-4 flex items-center">
+                    <svg class="w-6 h-6 mr-2 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path></svg>
+                    3. Preferencias de Notificaciones
+                </h3>
+                
+                <fieldset>
+                    <legend class="text-base font-medium text-gray-900 mb-3">¿Cómo desea recibir las alertas de stock crítico?</legend>
+                    <div class="space-y-3">
+                        <div class="flex items-start">
+                            <input id="notif-email" name="notificacion-canal" type="checkbox" checked class="h-4 w-4 text-gray-600 border-gray-300 rounded">
+                            <label for="notif-email" class="ml-3 block text-sm font-medium text-gray-700">
+                                Correo Electrónico (Resumen diario de productos críticos)
+                            </label>
+                        </div>
+                        <div class="flex items-start">
+                            <input id="notif-inapp" name="notificacion-canal" type="checkbox" checked class="h-4 w-4 text-gray-600 border-gray-300 rounded">
+                            <label for="notif-inapp" class="ml-3 block text-sm font-medium text-gray-700">
+                                Notificación en la Aplicación (Alerta instantánea)
+                            </label>
+                        </div>
+                        <div class="flex items-start">
+                            <input id="notif-sms" name="notificacion-canal" type="checkbox" class="h-4 w-4 text-gray-600 border-gray-300 rounded">
+                            <label for="notif-sms" class="ml-3 block text-sm font-medium text-gray-700">
+                                SMS / Mensaje de Texto (Solo para stock agotado [0])
+                            </label>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+
+            <div class="bg-white p-6 rounded-lg shadow border border-gray-200">
+                <h3 class="text-xl font-semibold text-gray-800 border-b pb-3 mb-4 flex items-center">
+                    <svg class="w-6 h-6 mr-2 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                    4. Límites de Stock y Alertas
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label for="stockMinimoGlobal" class="block text-sm font-medium text-gray-700">Stock Mínimo Global por Defecto</label>
+                        <input type="number" id="stockMinimoGlobal" value="5" min="1" class="mt-1 block w-full border border-gray-300 rounded-md p-2 focus:ring-red-500 focus:border-red-500">
+                        <p class="mt-2 text-xs text-gray-500">Cantidad base que dispara la alerta. (Se aplica a nuevos productos).</p>
+                    </div>
+                    <div>
+                        <label for="bufferCompra" class="block text-sm font-medium text-gray-700">Unidades de Buffer para Reorden Sugerido</label>
+                        <input type="number" id="bufferCompra" value="5" min="0" class="mt-1 block w-full border border-gray-300 rounded-md p-2 focus:ring-green-500 focus:border-green-500">
+                        <p class="mt-2 text-xs text-gray-500">Unidades extra a comprar (Mínimo + Buffer) para asegurar un stock seguro.</p>
+                    </div>
+                </div>
+                
+            </div>
+            
+            <div class="pt-5 border-t border-gray-200 flex justify-end">
+                <button type="submit" class="bg-gray-600 text-white px-6 py-2 rounded-lg shadow-md hover:bg-gray-700 transition font-medium">
+                     Guardar Cambios de Configuración
+                </button>
+            </div>
+
+        </form>
+    </div>
+    
+    <footer class="bg-white border-t border-gray-300 py-8 mt-12">
+        <div class="max-w-6xl mx-auto text-center text-sm text-gray-500">
+            © 2025 Inventario PRO. Todos los derechos reservados.
+        </div>
+    </footer>
+</body>
+</html>

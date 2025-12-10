@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventario PRO - Gestión de Ventas Diarias</title>
+     <link rel="stylesheet" href="src/output.css">
+    </head>
+<body class="bg-gray-100 text-gray-800 font-sans">
+    
+    <header class="bg-gray-700/80 text-white py-4 border-b border-gray-300">
+        <div class="max-w-6xl mx-auto flex justify-between items-center px-6">
+            <h1 class="text-2xl font-bold">Inventario PRO</h1>
+            <nav>
+               <ul class="flex gap-6 text-sm">
+                    <li><a href="Encargado.html" class="underline">Dashboard</a></li>
+                    <li><a href="productosEncargado.html" class="hover:underline">Productos</a></li>
+                    <li><a href="movimientosEncargado.html" class="hover:underline">Movimientos</a></li>
+                    <li><a href="AñadirVentaEncargado.html" class="hover:underline">Gestion de ventas</a></li>
+                    <li><a href="reportesEncargado.html" class="hover:underline">Reportes</a></li>
+                </ul>
+            </nav>
+            <div class="flex gap-2">
+                 <ul class="flex gap-6 text-sm">
+                 <li><a href="PerfilEncargado.html" class="border border-white px-4 py-2 rounded-full text-sm">Perfil</a></li>
+            </ul>
+            </div>
+        </div>
+    </header>
+    
+    <div class="max-w-6xl mx-auto my-12 px-6 space-y-8">
+        <h2 class="text-3xl font-bold text-gray-900">Gestión de Ventas Diarias</h2>
+        
+        <div class="bg-white p-6 rounded-lg shadow-md border border-gray-200">
+            <h3 class="text-xl font-semibold text-gray-800 border-b pb-2 mb-4">Resumen de Ventas y Sincronización</h3>
+            
+            <div class="flex items-center gap-4 mb-6">
+                <label for="filtroTiempo" class="text-sm font-medium text-gray-700">Ver resumen de:</label>
+                <select id="filtroTiempo" onchange="updateSummary()"
+                    class="border border-gray-300 p-2 rounded-md shadow-sm bg-white text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none w-auto">
+                    <option value="dia">Hoy (Diario)</option>
+                    <option value="semana" selected>Última Semana</option>
+                    <option value="mes">Último Mes</option>
+                </select>
+            </div>
+            
+            <div id="salesSummary" class="grid grid-cols-1 sm:grid-cols-3 gap-6 text-center">
+                <div class="bg-blue-50 p-4 rounded-lg border border-blue-200">
+                    <p class="text-sm text-blue-600 font-medium">Ingresos Totales (Sincronizados)</p>
+                    <p id="totalIngresos" class="text-2xl font-bold text-blue-800 mt-1">$4,500.00 MXN</p>
+                </div>
+                
+                <div class="bg-green-50 p-4 rounded-lg border border-green-200">
+                    <p class="text-sm text-green-600 font-medium">Unidades Vendidas</p>
+                    <p id="totalUnidades" class="text-2xl font-bold text-green-800 mt-1">125</p>
+                </div>
+                
+                <div class="bg-yellow-50 p-4 rounded-lg border border-yellow-200 flex flex-col justify-center">
+                    <p class="text-sm text-yellow-600 font-medium">Producto Más Vendido</p>
+                    <p id="productoTop" class="text-lg font-bold text-yellow-800 mt-1">Tornillo M3 (x100)</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            
+            <div class="bg-white p-6 rounded-lg shadow-md border border-gray-200">
+                <h3 class="text-xl font-semibold text-gray-800 border-b pb-2 mb-4">1. Registro Manual de Venta Única</h3>
+                <form id="manualSaleForm" class="space-y-4">
+                    <div class="space-y-1">
+                        <label for="saleDate" class="block text-sm font-medium text-gray-700">Fecha de la Venta</label>
+                        <input type="date" id="saleDate" required 
+                            class="w-full border border-gray-300 p-2 rounded-md shadow-sm text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    
+                    <div class="space-y-1">
+                        <label for="saleProduct" class="block text-sm font-medium text-gray-700">Producto (ID o Nombre)</label>
+                        <input type="text" id="saleProduct" placeholder="Ej. SKU-8432" required
+                            class="w-full border border-gray-300 p-2 rounded-md shadow-sm text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    
+                    <div class="space-y-1">
+                        <label for="saleQuantity" class="block text-sm font-medium text-gray-700">Cantidad Vendida</label>
+                        <input type="number" id="saleQuantity" min="1" value="1" required
+                            class="w-full border border-gray-300 p-2 rounded-md shadow-sm text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    
+                    <div class="pt-2">
+                        <button type="submit" class="w-full px-4 py-2 text-base font-medium text-white bg-blue-600 rounded-md hover:bg-blue-700 transition shadow-md">
+                            Registrar y Descontar Stock
+                        </button>
+                    </div>
+                </form>
+            </div>
+            
+            <div class="bg-white p-6 rounded-lg shadow-md border border-gray-200">
+                <h3 class="text-xl font-semibold text-gray-800 border-b pb-2 mb-4">2. Carga Masiva de Ventas (CSV/Excel)</h3>
+                <p class="text-sm text-gray-600 mb-4">Sincronización ideal para integrar datos de un POS externo. El sistema descontará el stock al procesar el archivo.</p>
+                <form id="bulkUploadForm" class="space-y-4">
+                    <div class="space-y-1">
+                        <label class="block text-sm font-medium text-gray-700">Seleccionar Archivo de Ventas</label>
+                        <input type="file" id="bulkFile" accept=".csv, .xlsx" required
+                            class="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-gray-200 hover:file:bg-gray-300 cursor-pointer focus:outline-none">
+                    </div>
+                    
+                    <div class="text-sm text-gray-500">
+                        **Formato Requerido:** Archivo con las columnas: `ID_Producto`, `Cantidad`, `Fecha`.
+                    </div>
+                    
+                    <div class="pt-2">
+                        <button type="submit" class="w-full px-4 py-2 text-base font-medium text-white bg-green-600 rounded-md hover:bg-green-700 transition shadow-md">
+                            Procesar y Sincronizar Inventario
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <footer class="bg-white border-t border-gray-300 py-8 mt-12">
+        <div class="max-w-6xl mx-auto text-center text-sm text-gray-500">
+            © 2025 Inventario PRO. Todos los derechos reservados.
+        </div>
+    </footer>
+
+    
+    <script>
+        const summaryData = {
+            'dia': { ingresos: '950.00 MXN', unidades: 20, topProduct: 'Cinta Métrica 5m' },
+            'semana': { ingresos: '4,500.00 MXN', unidades: 125, topProduct: 'Tornillo M3 (x100)' },
+            'mes': { ingresos: '18,200.00 MXN', unidades: 510, topProduct: 'Taladro Inalámbrico 12V' }
+        };
+
+        // Función para simular la actualización del resumen de ventas
+        function updateSummary() {
+            const period = document.getElementById('filtroTiempo').value;
+            const data = summaryData[period] || summaryData['semana'];
+
+            document.getElementById('totalIngresos').innerText = `$${data.ingresos}`;
+            document.getElementById('totalUnidades').innerText = data.unidades;
+            document.getElementById('productoTop').innerText = data.topProduct;
+        }
+
+        // SIMULACIÓN DE REGISTRO MANUAL
+        document.getElementById('manualSaleForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const product = document.getElementById('saleProduct').value;
+            const quantity = document.getElementById('saleQuantity').value;
+            
+            alert(`✅ Venta individual registrada con éxito.\nProducto: ${product}\nCantidad: ${quantity} unidades.\n\nEl stock ha sido descontado.`);
+            this.reset();
+        });
+        
+        // SIMULACIÓN DE CARGA MASIVA
+        document.getElementById('bulkUploadForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const fileInput = document.getElementById('bulkFile');
+            
+            if (fileInput.files.length > 0) {
+                const fileName = fileInput.files[0].name;
+                alert(`✅ Archivo '${fileName}' recibido y procesado.\n\nSimulación: 32 transacciones registradas y 125 unidades descontadas del inventario.`);
+                this.reset();
+            } else {
+                alert('Por favor, seleccione un archivo para cargar.');
+            }
+        });
+
+        // Inicializar el resumen al cargar la página
+        document.addEventListener('DOMContentLoaded', updateSummary);
+    </script>
+
+</body>
+</html>

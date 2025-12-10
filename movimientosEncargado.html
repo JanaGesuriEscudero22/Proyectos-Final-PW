@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventario PRO - Control de Movimientos</title>
+    <link rel="stylesheet" href="src/output.css">
+   
+    
+
+</head>
+
+<body class="bg-gray-100 text-gray-800 font-sans">
+    
+    <header class="bg-gray-700/80 text-white py-4 border-b border-gray-300">
+        <div class="max-w-6xl mx-auto flex justify-between items-center px-6">
+            <h1 class="text-2xl font-bold">Inventario PRO</h1>
+            <nav>
+                <ul class="flex gap-6 text-sm">
+                    <li><a href="Encargado.html" class="hover:underline">Dashboard</a></li>
+                    <li><a href="productosEncargado.html" class="hover:underline">Productos</a></li>
+                    <li><a href="movimientosEncargado.html" class="underline">Movimientos</a></li>
+                    <li><a href="AñadirVentaEncargado.html" class="hover:underline">Gestion de ventas</a></li>
+                    <li><a href="reportesEncargado.html" class="hover:underline">Reportes</a></li>
+                </ul>
+            </nav>
+            <div class="flex gap-2">
+                   <ul class="flex gap-6 text-sm">
+                <li><a href="PerfilEncargado.html" class="border border-white px-4 py-2 rounded-full text-sm">Perfil</a></li>
+            </ul>
+            </div>
+        </div>
+    </header>
+
+    <div class="max-w-7xl mx-auto my-12 px-6">
+        
+        <div class="flex justify-between items-center mb-6">
+            <h2 class="text-3xl font-bold text-gray-900">Historial de Movimientos de Stock (<span id="contadorMovimientos">0</span>)</h2>
+        </div>
+           <button id="abrirModalMovimiento" class="bg-gray-700 text-white px-4 py-2 rounded-md text-sm hover:bg-gray-800 transition">
+                 + Registrar Movimiento
+             </button>
+
+        <div class="bg-white rounded-lg shadow overflow-x-auto border border-gray-200 mt-6">
+            <table class="min-w-full table-auto text-left whitespace-nowrap">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                    <tr>
+                        <th class="px-4 py-3 text-xs font-medium text-gray-500 uppercase tracking-wider">Fecha</th>
+                        <th class="px-4 py-3 text-xs font-medium text-gray-500 uppercase tracking-wider">Producto (SKU)</th>
+                        <th class="px-4 py-3 text-xs font-medium text-gray-500 uppercase tracking-wider">Tipo</th>
+                        <th class="px-4 py-3 text-xs font-medium text-gray-500 uppercase tracking-wider text-right">Cantidad</th>
+                        <th class="px-4 py-3 text-xs font-medium text-gray-500 uppercase tracking-wider">Origen/Destino</th>
+                        <th class="px-4 py-3 text-xs font-medium text-gray-500 uppercase tracking-wider">Usuario</th>
+                        <th class="px-4 py-3 text-xs font-medium text-gray-500 uppercase tracking-wider">Nota/Motivo</th>
+                    </tr>
+                </thead>
+                <tbody id="movimientosTablaBody" class="bg-white divide-y divide-gray-200">
+                    </tbody>
+            </table>
+            
+            <div id="sinMovimientos" class="hidden text-center p-8 text-gray-500">
+                No hay movimientos registrados.
+            </div>
+        </div>
+        
+    </div>
+    
+    <footer class="bg-white border-t border-gray-300 py-8 mt-12">
+        <div class="max-w-6xl mx-auto text-center text-sm text-gray-500">
+            © 2025 Inventario PRO. Todos los derechos reservados.
+        </div>
+    </footer>
+    
+    <div id="modalNuevoMovimiento" class="modal fixed inset-0 bg-gray-600 bg-opacity-75 hidden flex items-center justify-center p-4" aria-modal="true" role="dialog" style="opacity: 0;">
+        <div class="bg-white w-full max-w-3xl p-6 rounded-lg shadow-2xl transform scale-100 transition-transform duration-300">
+            
+            <div class="flex justify-between items-center border-b pb-3 mb-4">
+                <h3 class="text-2xl font-bold text-gray-800">Registrar Nuevo Movimiento de Stock</h3>
+                <button id="cerrarModalMovimientoBtn" type="button" class="text-gray-400 hover:text-gray-600 text-3xl font-light leading-none">
+                    &times;
+                </button>
+            </div>
+
+            <form id="formularioNuevoMovimiento" class="space-y-4">
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div>
+                        <label for="producto" class="block text-sm font-medium text-gray-700">Producto*</label>
+                        <select id="productoId" required class="mt-1 w-full border border-gray-300 p-2 rounded-md bg-white">
+                            <option value="">Seleccione un Producto</option>
+                            </select>
+                    </div>
+                    <div>
+                        <label for="tipoMovimiento" class="block text-sm font-medium text-gray-700">Tipo de Movimiento*</label>
+                        <select id="tipoMovimiento" required class="mt-1 w-full border border-gray-300 p-2 rounded-md bg-white">
+                            <option value="">Seleccionar Tipo</option>
+                            <option value="Entrada">Entrada (Compra, Devolución)</option>
+                            <option value="Salida">Salida (Venta, Ajuste)</option>
+                            <option value="Transferencia">Transferencia (Entre Almacenes)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="cantidad" class="block text-sm font-medium text-gray-700">Cantidad*</label>
+                        <input type="number" id="cantidad" required min="1" value="1" class="mt-1 w-full border border-gray-300 p-2 rounded-md">
+                    </div>
+                </div>
+
+                <div id="ubicacionFields" class="grid grid-cols-1 md:grid-cols-2 gap-4 border-t pt-4 hidden">
+                    <div id="almacenOrigenDiv">
+                        <label for="almacenOrigen" class="block text-sm font-medium text-gray-700">Origen*</label>
+                        <select id="almacenOrigen" class="mt-1 w-full border border-gray-300 p-2 rounded-md bg-white">
+                            <option value="">Seleccione Origen</option>
+                            </select>
+                        <p id="almacenOrigenHelp" class="text-xs text-gray-500 mt-1">Ubicación desde donde se moverá el stock.</p>
+                    </div>
+                    <div id="almacenDestinoDiv">
+                        <label for="almacenDestino" class="block text-sm font-medium text-gray-700">Destino*</label>
+                        <select id="almacenDestino" class="mt-1 w-full border border-gray-300 p-2 rounded-md bg-white">
+                            <option value="">Seleccione Destino</option>
+                            </select>
+                        <p id="almacenDestinoHelp" class="text-xs text-gray-500 mt-1">Ubicación a la que llegará el stock.</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label for="motivo" class="block text-sm font-medium text-gray-700">Motivo/Nota (Detalle)</label>
+                        <textarea id="motivo" rows="2" placeholder="Ej: Compra a proveedor #456, Devolución por defecto, Ajuste de inventario anual." class="mt-1 w-full border border-gray-300 p-2 rounded-md"></textarea>
+                    </div>
+                    <div>
+                        <label for="usuario" class="block text-sm font-medium text-gray-700">Usuario Responsable*</label>
+                        <select id="usuario" required class="mt-1 w-full border border-gray-300 p-2 rounded-md bg-white">
+                            <option value="">Seleccione Usuario</option>
+                        </select>
+                        <p class="text-xs text-gray-500 mt-1">Registra la persona responsable para la auditoría.</p>
+                    </div>
+                </div>
+
+                <div class="pt-4 flex justify-end space-x-3">
+                    <button type="button" id="cancelarModalMovimientoBtn" class="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-200 rounded-md hover:bg-gray-300">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-md hover:bg-blue-700 transition">
+                        Guardar Movimiento
+                    </button>
+                </div>
+            </form>
+
+        </div>
+    </div>
+    <script>
+        // --- SIMULACIÓN DE DATOS ---
+        let productos = [
+            { id: 1, nombre: "Placa Base Modelo X7", sku: "PLA-7X", stock: 1, stockMinimo: 5, fotografia: "https://picsum.photos/id/1039/50/50" },
+            { id: 2, nombre: "T-Shirt Algodón Azul", sku: "TSH-AZM", stock: 85, stockMinimo: 10, fotografia: "https://picsum.photos/id/1015/50/50" },
+            { id: 3, nombre: "Audífonos Inalámbricos Pro V2", sku: "AUD-V2", stock: 15, stockMinimo: 20, fotografia: "https://picsum.photos/id/1020/50/50" },
+            { id: 4, nombre: "Bolígrafo de Tinta Gel", sku: "BOLI-GEL", stock: 0, stockMinimo: 5, fotografia: "https://picsum.photos/id/401/50/50" },
+        ];
+        
+        let almacenes = ['Almacén Central', 'Tienda Principal', 'Depósito Norte'];
+
+        // NUEVO: Definición de Usuarios con sus Roles y Permisos.
+        const usuariosSistema = [
+            // El Administrador y Encargado pueden hacer todo
+            { id: 'admin1', nombre: 'Administrador', roles: ['Administrador'], puede: ['Entrada', 'Salida', 'Transferencia'] },
+            { id: 'encargado1', nombre: 'Encargado', roles: ['Encargado'], puede: ['Entrada', 'Salida', 'Transferencia'] },
+            // El Cajero/Empleado solo hace salidas (ventas)
+            { id: 'cajero1', nombre: 'Cajero', roles: ['Cajero/Empleado'], puede: ['Salida'] },
+            // El Almacenista hace entradas y transferencias
+            { id: 'almacenista1', nombre: 'Almacenista (Carlos)', roles: ['Encargado'], puede: ['Entrada', 'Transferencia'] },
+        ];
+
+        // Datos simulados con roles explícitos para auditoría
+        let movimientos = [
+            { id: 101, fecha: new Date('2025-10-20T10:00:00'), productoId: 2, tipo: 'Entrada', cantidad: 50, usuario: 'Administrador', motivo: 'Compra a Textiles Sur', origen: 'Proveedor', destino: 'Almacén Central', stockFinal: 85 },
+            { id: 102, fecha: new Date('2025-10-21T15:30:00'), productoId: 3, tipo: 'Salida', cantidad: 5, usuario: 'Cajero', motivo: 'Venta a cliente X', origen: 'Tienda Principal', destino: 'N/A (Cliente)', stockFinal: 15 },
+            { id: 103, fecha: new Date('2025-10-22T09:00:00'), productoId: 2, tipo: 'Transferencia', cantidad: 10, usuario: 'Almacenista', motivo: 'Traslado por demanda', origen: 'Almacén Central', destino: 'Tienda Principal', stockFinal: 85 },
+        ];
+        
+        // --- REFERENCIAS DEL DOM ---
+        const modal = document.getElementById('modalNuevoMovimiento');
+        const abrirModalBtn = document.getElementById('abrirModalMovimiento');
+        const cerrarModalBtn = document.getElementById('cerrarModalMovimientoBtn');
+        const cancelarModalBtn = document.getElementById('cancelarModalMovimientoBtn');
+        const formulario = document.getElementById('formularioNuevoMovimiento');
+        const tipoMovimientoSelect = document.getElementById('tipoMovimiento');
+        const ubicacionFieldsDiv = document.getElementById('ubicacionFields');
+        const productoIdSelect = document.getElementById('productoId');
+        const almacenOrigenSelect = document.getElementById('almacenOrigen');
+        const almacenDestinoSelect = document.getElementById('almacenDestino');
+        const movimientosTablaBody = document.getElementById('movimientosTablaBody');
+        const contadorMovimientosSpan = document.getElementById('contadorMovimientos');
+        const usuarioSelect = document.getElementById('usuario'); 
+
+        // --- FUNCIONES DE UTILIDAD ---
+        
+        /** Busca un producto por ID y devuelve el objeto. */
+        function getProductoById(id) {
+            return productos.find(p => p.id === parseInt(id));
+        }
+
+        /** Formatea la fecha y hora */
+        function formatDate(date) {
+            return date.toLocaleDateString('es-ES', { 
+                year: 'numeric', month: 'short', day: 'numeric', 
+                hour: '2-digit', minute: '2-digit' 
+            });
+        }
+        
+        /** Devuelve las clases CSS para la cantidad según el tipo de movimiento. */
+        function getClasesCantidad(tipo) {
+            if (tipo === 'Entrada') return 'font-bold text-green-600';
+            if (tipo === 'Salida') return 'font-bold text-red-600';
+            if (tipo === 'Transferencia') return 'font-medium text-blue-600';
+            return 'text-gray-900';
+        }
+
+        // --- LÓGICA DE MOVIMIENTOS ---
+
+        /** * Actualiza el stock del producto y registra el movimiento. */
+        function registrarMovimiento(data) {
+            const producto = getProductoById(data.productoId);
+            if (!producto) {
+                alert("Error: Producto no encontrado.");
+                return;
+            }
+
+            let cantidadReal = data.cantidad;
+            let esValido = true;
+
+            // Lógica de actualización de stock 
+            if (data.tipo === 'Entrada') {
+                producto.stock += cantidadReal;
+            } else if (data.tipo === 'Salida') {
+                if (producto.stock < cantidadReal) {
+                    alert(`⛔ Error: Stock insuficiente (${producto.stock} disponibles) para registrar una salida de ${cantidadReal} unidades.`);
+                    esValido = false;
+                } else {
+                    producto.stock -= cantidadReal;
+                }
+            } // En Transferencia, el stock total no cambia en esta simulación.
+            
+            if (!esValido) return;
+
+            // Registro del movimiento en el historial
+            const nuevoMovimiento = {
+                id: Date.now(),
+                fecha: new Date(),
+                productoId: producto.id,
+                tipo: data.tipo,
+                cantidad: cantidadReal,
+                usuario: data.usuario,
+                motivo: data.motivo || '-',
+                origen: data.almacenOrigen,
+                destino: data.almacenDestino,
+                stockFinal: producto.stock // Nuevo stock total del producto
+            };
+
+            movimientos.unshift(nuevoMovimiento); // Añade al inicio para que se vea primero
+            
+            console.log(`[STOCK ACTUALIZADO] ${producto.nombre} (SKU: ${producto.sku}) - Nuevo Stock Total: ${producto.stock}`);
+            
+            renderMovimientosTable();
+            cerrarModal();
+            alert(`✅ Movimiento de ${data.tipo} registrado con éxito. Stock actual de ${producto.nombre}: ${producto.stock} unidades.`);
+        }
+
+        /** * Renderiza la tabla de historial de movimientos. */
+        function renderMovimientosTable() {
+            movimientosTablaBody.innerHTML = '';
+            
+            if (movimientos.length === 0) {
+                document.getElementById('sinMovimientos').classList.remove('hidden');
+            } else {
+                document.getElementById('sinMovimientos').classList.add('hidden');
+            }
+            
+            movimientos.forEach(mov => {
+                const producto = getProductoById(mov.productoId);
+                const nombreProducto = producto ? `${producto.nombre} (${producto.sku})` : 'Producto Eliminado';
+                const cantidadClase = getClasesCantidad(mov.tipo);
+                
+                // Muestra Origen/Destino
+                let ubicacion = `De: ${mov.origen} | A: ${mov.destino}`;
+                
+                const row = document.createElement('tr');
+                row.className = 'hover:bg-gray-50';
+                
+                row.innerHTML = `
+                    <td class="px-4 py-3 text-sm text-gray-700">${formatDate(mov.fecha)}</td>
+                    <td class="px-4 py-3 text-sm text-gray-900">${nombreProducto}</td>
+                    <td class="px-4 py-3 text-sm font-semibold">${mov.tipo}</td>
+                    <td class="px-4 py-3 text-sm text-right ${cantidadClase}">
+                        ${mov.tipo === 'Salida' ? '-' : '+'} ${mov.cantidad}
+                        <p class="text-xs text-gray-500 font-normal mt-0.5">Total: ${mov.stockFinal}</p>
+                    </td>
+                    <td class="px-4 py-3 text-xs text-gray-600">${ubicacion}</td>
+                    <td class="px-4 py-3 text-sm text-gray-500">${mov.usuario}</td>
+                    <td class="px-4 py-3 text-sm text-gray-500 max-w-xs whitespace-normal">${mov.motivo}</td>
+                `;
+                movimientosTablaBody.appendChild(row);
+            });
+
+            contadorMovimientosSpan.textContent = movimientos.length;
+        }
+        
+        // --- LÓGICA DEL MODAL ---
+        
+        /** Carga las opciones de producto y almacenes en el modal. */
+        function loadFormOptions() {
+            // 1. Cargar Productos
+            productoIdSelect.innerHTML = '<option value="">Seleccione un Producto</option>';
+            productos.forEach(p => {
+                const option = document.createElement('option');
+                option.value = p.id;
+                option.textContent = `${p.nombre} (Stock: ${p.stock})`;
+                productoIdSelect.appendChild(option);
+            });
+
+            // 2. Cargar Almacenes (Origen y Destino)
+            const almacenOptions = '<option value="">Seleccionar Almacén</option>' + 
+                                   almacenes.map(a => `<option value="${a}">${a}</option>`).join('');
+            
+            almacenOrigenSelect.innerHTML = `<option value="Proveedor">Proveedor</option>` + almacenOptions;
+            almacenDestinoSelect.innerHTML = `<option value="N/A (Cliente/Ajuste)">Cliente/Ajuste (N/A)</option>` + almacenOptions;
+
+            // 3. Inicializar Usuario Select 
+            usuarioSelect.innerHTML = '<option value="">Seleccione Tipo de Movimiento Primero</option>';
+        }
+
+        const abrirModal = () => {
+            loadFormOptions();
+            formulario.reset(); 
+            tipoMovimientoSelect.value = ''; 
+            handleTipoMovimientoChange(); // Ocultar campos por defecto
+            modal.classList.remove('hidden');
+            setTimeout(() => modal.style.opacity = '1', 10);
+            document.body.style.overflow = 'hidden';
+        };
+
+        const cerrarModal = () => {
+            modal.style.opacity = '0';
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                document.body.style.overflow = 'auto';
+                formulario.reset();
+            }, 300);
+        };
+        
+        /** Gestiona la visibilidad de los campos de Almacén y filtra Usuarios. */
+        function handleTipoMovimientoChange() {
+            const tipo = tipoMovimientoSelect.value;
+            const origenDiv = document.getElementById('almacenOrigenDiv');
+            const destinoDiv = document.getElementById('almacenDestinoDiv');
+            const origenHelp = document.getElementById('almacenOrigenHelp');
+            const destinoHelp = document.getElementById('almacenDestinoHelp');
+            
+            // 1. Lógica de visibilidad de Origen/Destino
+            almacenOrigenSelect.required = false;
+            almacenDestinoSelect.required = false;
+
+            if (tipo === 'Entrada') {
+                ubicacionFieldsDiv.classList.remove('hidden');
+                origenDiv.classList.remove('hidden');
+                destinoDiv.classList.add('hidden');
+                
+                almacenOrigenSelect.required = true;
+                almacenOrigenSelect.value = 'Proveedor';
+                almacenDestinoSelect.value = '';
+                origenDiv.querySelector('label').textContent = 'Almacén/Fuente de Destino*';
+                origenHelp.textContent = 'Seleccione el almacén donde **entrará** el stock. El origen se asume Proveedor.';
+            } else if (tipo === 'Salida') {
+                ubicacionFieldsDiv.classList.remove('hidden');
+                origenDiv.classList.add('hidden');
+                destinoDiv.classList.remove('hidden');
+
+                almacenDestinoSelect.required = true;
+                almacenOrigenSelect.value = '';
+                almacenDestinoSelect.value = '';
+                destinoDiv.querySelector('label').textContent = 'Almacén de Origen de la Salida*';
+                destinoHelp.textContent = 'Indique el almacén desde donde **salió** el stock (ej. Tienda Principal). El destino es N/A.';
+
+            } else if (tipo === 'Transferencia') {
+                ubicacionFieldsDiv.classList.remove('hidden');
+                origenDiv.classList.remove('hidden');
+                destinoDiv.classList.remove('hidden');
+
+                almacenOrigenSelect.required = true;
+                almacenDestinoSelect.required = true;
+                
+                almacenOrigenSelect.value = '';
+                almacenDestinoSelect.value = '';
+                origenDiv.querySelector('label').textContent = 'Almacén de Origen*';
+                destinoDiv.querySelector('label').textContent = 'Almacén de Destino*';
+                origenHelp.textContent = 'Almacén de donde se extrae el stock.';
+                destinoHelp.textContent = 'Almacén donde se recibe el stock.';
+                
+            } else {
+                ubicacionFieldsDiv.classList.add('hidden');
+            }
+
+            // 2. Lógica de filtro de Usuarios
+            usuarioSelect.innerHTML = '<option value="">Seleccione Usuario</option>';
+            
+            if (tipo) {
+                // Filtrar usuarios que tienen permiso para el tipo de movimiento seleccionado
+                const usuariosFiltrados = usuariosSistema.filter(u => u.puede.includes(tipo));
+                
+                usuariosFiltrados.forEach(u => {
+                    const option = document.createElement('option');
+                    // El valor es el nombre que se registrará en el movimiento
+                    option.value = u.nombre; 
+                    option.textContent = `${u.nombre} (Rol: ${u.roles.join(', ')})`;
+                    usuarioSelect.appendChild(option);
+                });
+
+                // Si solo queda un usuario, seleccionarlo por defecto
+                if (usuariosFiltrados.length === 1) {
+                    usuarioSelect.value = usuariosFiltrados[0].nombre;
+                }
+
+            } else {
+                // Si no hay tipo seleccionado
+                usuarioSelect.innerHTML = '<option value="">Seleccione Tipo de Movimiento Primero</option>';
+            }
+        }
+
+        // --- EVENT LISTENERS ---
+        abrirModalBtn.addEventListener('click', abrirModal);
+        cerrarModalBtn.addEventListener('click', cerrarModal);
+        cancelarModalBtn.addEventListener('click', cerrarModal);
+        tipoMovimientoSelect.addEventListener('change', handleTipoMovimientoChange);
+
+        formulario.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const tipo = document.getElementById('tipoMovimiento').value;
+            const cantidad = parseInt(document.getElementById('cantidad').value);
+
+            let almacenOrigen = '';
+            let almacenDestino = '';
+
+            // Lógica para determinar Origen y Destino final según el Tipo de Movimiento
+            if (tipo === 'Entrada') {
+                // Origen es la fuente externa, Destino es el almacén seleccionado.
+                almacenOrigen = 'Proveedor'; 
+                almacenDestino = document.getElementById('almacenOrigen').value; 
+
+            } else if (tipo === 'Salida') {
+                // Origen es el almacén seleccionado, Destino es la fuente externa (cliente/ajuste).
+                almacenOrigen = document.getElementById('almacenDestino').value; 
+                almacenDestino = 'N/A (Cliente/Ajuste)'; 
+                
+            } else if (tipo === 'Transferencia') {
+                almacenOrigen = document.getElementById('almacenOrigen').value;
+                almacenDestino = document.getElementById('almacenDestino').value;
+            }
+
+            const data = {
+                productoId: document.getElementById('productoId').value,
+                tipo: tipo,
+                cantidad: cantidad,
+                almacenOrigen: almacenOrigen,
+                almacenDestino: almacenDestino,
+                usuario: document.getElementById('usuario').value.trim(),
+                motivo: document.getElementById('motivo').value.trim()
+            };
+            
+            // Validaciones adicionales antes de registrar
+            if (data.tipo === 'Transferencia' && data.almacenOrigen === data.almacenDestino) {
+                 alert('⛔ Error: El almacén de Origen y Destino no pueden ser el mismo para una Transferencia.');
+                 return;
+            }
+
+            registrarMovimiento(data);
+        });
+
+        // --- INICIALIZACIÓN ---
+        document.addEventListener('DOMContentLoaded', () => {
+            renderMovimientosTable();
+        });
+    </script>
+
+</body>
+</html>

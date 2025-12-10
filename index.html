@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selección de Inicio de Sesión</title>
+    <link rel="stylesheet" href="src/output.css">
+    <style>
+        /* Colores personalizados para coincidir con la imagen */
+        .bg-rol-admin { background-color: #595959; }
+        .hover\:bg-rol-admin-dark:hover { background-color: #4A4A4A; }
+        
+        .bg-rol-encargado { background-color: #8C8C8C; }
+        .hover\:bg-rol-encargado-dark:hover { background-color: #7A7A7A; }
+        
+        .bg-rol-cajero { background-color: #A6A6A6; }
+        .hover\:bg-rol-cajero-dark:hover { background-color: #909090; }
+
+        /* Estilo para hacer la fuente más pequeña en los botones */
+        .btn-small-font { font-size: 0.95rem; } 
+    </style>
+</head>
+
+<body class="bg-gray-100 flex items-center justify-center min-h-screen p-4">
+
+    <div class="w-full max-w-xs bg-white p-6 rounded-xl shadow-xl"> 
+        
+        <h1 class="text-lg font-semibold text-gray-700 mb-6 text-center">
+            ¡Bienvenido! Selecciona tu tipo de inicio de sesión
+        </h1>
+
+        <div class="flex flex-col space-y-3 mb-6">
+            
+            <a href="Administrador.html" class="bg-rol-admin text-white py-2 px-3 rounded-lg font-medium shadow-md hover:shadow-lg transition duration-300 flex items-center justify-center hover:bg-rol-admin-dark btn-small-font">
+                <span>Administrador</span>
+            </a>
+            
+            <a href="Encargado.html" class="bg-rol-encargado text-white py-2 px-3 rounded-lg font-medium shadow-md hover:shadow-lg transition duration-300 flex items-center justify-center hover:bg-rol-encargado-dark btn-small-font">
+                <span>Encargado</span>
+            </a>
+            
+            <a href="Empleado.html" class="bg-rol-cajero text-white py-2 px-3 rounded-lg font-medium shadow-md hover:shadow-lg transition duration-300 flex items-center justify-center hover:bg-rol-cajero-dark btn-small-font">
+                <span>Cajero/Empleado</span>
+            </a>
+        </div>
+
+        <div class="opcion-registro pt-4 border-t border-gray-300 text-center">
+            <p class="text-xs text-gray-600 mb-2">¿No tienes una cuenta de este tipo?</p>
+            <a href="#" class="text-red-500 font-semibold hover:text-red-600 transition duration-300 text-xs">
+                Crear una nueva cuenta aquí
+            </a>
+        </div>
+        
+    </div>
+</body>
+</html>

@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventario PRO - Dashboard General</title>
+    
+      <link rel="stylesheet" href="src/output.css">
+
+<body class="bg-gray-100 text-gray-800 font-sans">
+
+    <header class="bg-gray-500/80 text-white py-4 border-b border-gray-300">
+        <div class="max-w-6xl mx-auto flex justify-between items-center px-6">
+
+            <h1 class="text-2xl font-bold">Inventario PRO</h1>
+
+            <nav>
+               <ul class="flex gap-6 text-sm">
+                    <li><a href="Administrador.html" class="underline">Dashboard</a></li>
+                    <li><a href="productosAdmin.html" class="hover:underline">Productos</a></li>
+                    <li><a href="movimientosAdmin.html" class="hover:underline">Movimientos</a></li>
+                    <li><a href="AñadirVentaAdmin.html" class="hover:underline">Gestion de ventas</a></li>
+                    <li><a href="reportesAdmin.html" class="hover:underline">Reportes</a></li>
+               </ul>
+            </nav>
+            <div class="flex gap-2">
+                 <ul class="flex gap-6 text-sm">
+                     <li><a href="configuracionAdmin.html" class="border border-white px-4 py-2 rounded-full text-sm">Configuración</a></li>
+                     <li><a href="PerfilAdmin.html" class="border border-white px-4 py-2 rounded-full text-sm">Perfil</a></li>
+                 </ul>
+            </div>
+
+        </div>
+    </header>
+
+    <section class="relative bg-gray-300 py-20 overflow-hidden">
+        <div class="absolute right-[40%] top-0 w-[500px] h-[500px] bg-gray-500/80 rounded-full"></div>
+        <div class="absolute right-[20%] top-0 w-[400px] h-[400px] bg-gray-400/60 rounded-full"></div>
+        <div class="absolute right-1/2 top-10 w-[900px] h-[900px] bg-gray-400/60 rounded-full"></div>
+        <div class="absolute right-[15%] top-24 w-[600px] h-[600px] bg-white/70 rounded-full"></div>
+
+        <div class="relative max-w-6xl mx-auto px-6">
+            <h1 class="text-4xl font-bold text-white w-2/3 drop-shadow">
+                Dashboard Central: 
+                  Productos
+            </h1>
+
+            <button id="abrirModalReporte" class="mt-6 px-6 py-2 border border-white text-white rounded hover:bg-white hover:text-gray-800 transition relative flex items-center font-medium">
+                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                Notificaciones
+                <span id="notificacionContador" class="absolute top-[-5px] right-[-5px] px-[7px] py-[2px] rounded-full text-xs font-bold bg-red-500 text-white leading-none hidden">1</span>
+            </button>
+        </div>
+    </section>
+
+      <div id="modalReporte" class="hidden fixed inset-0 bg-gray-900 bg-opacity-75 z-50 flex items-center justify-center transition-opacity duration-300">
+          <div class="bg-white rounded-lg shadow-2xl p-8 w-full max-w-md mx-4 transform transition-all duration-300 scale-95 opacity-0" id="modalContent">
+              
+              <div class="flex justify-between items-start border-b pb-3 mb-4">
+                  <h3 class="text-2xl font-bold text-gray-800 flex items-center">
+                      <svg class="w-6 h-6 mr-2 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                      Centro de Notificaciones
+                  </h3>
+                  <button id="cerrarModalReporte" class="text-gray-400 hover:text-gray-600 text-3xl leading-none">
+                      &times;
+                  </button>
+              </div>
+
+              <div class="space-y-4">
+                  
+                  <div id="alertaStockCritico" class="bg-red-50 border-l-4 border-red-500 p-4">
+                      <div class="flex justify-between items-center">
+                          <p class="font-bold text-red-800">
+                            Actualización de Costos (2 Items)(<span id="stockCriticoCount">1</span> Art.)
+                          </p>
+                          <a href="productos.html" class="text-sm text-red-600 underline hover:text-red-800 font-medium flex items-center">
+                                Revisar Precios
+                                <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                          </a>
+                      </div>
+                      <p class="text-sm text-red-700 mt-1">2 productos tienen más de 90 días sin actualizar el margen de ganancia o precio de venta.</p>
+                  </div>
+              </div>
+
+              <p class="mt-6 text-xs text-gray-500 text-center">
+                  Este es un resumen de tareas y alertas críticas del sistema.
+              </p>
+
+          </div>
+      </div>
+      <div class="max-w-6xl mx-auto flex flex-col lg:flex-row gap-8 my-12 px-6">
+          <main class="w-full lg:w-2/3">
+
+              <section>
+                  <h2 class="text-xl font-semibold mb-4 text-gray-700">Historial de Movimientos Recientes</h2>
+
+                  <div class="flex border-b border-gray-300 py-6 items-center">
+                      <div class="text-center w-20 mr-6">
+                          <p class="text-4xl font-light text-green-600">+12</p>
+                          <p class="text-xs uppercase text-gray-500">ENTRADA</p>
+                      </div>
+
+                      <div class="flex-1">
+                          <h3 class="font-semibold mb-2">Entrada por Compra: T-Shirt Algodón Azul (Talla M)</h3>
+                          <p class="text-sm text-gray-700">
+                              Proveedor: Textiles del Sur. Ref: C-2025-14A.
+                          </p>
+                      </div>
+
+                        <div class="w-32 h-20 flex-shrink-0">
+                            <img 
+                                src="src/IMG/Playera.webp"
+                                 alt="Imagen de Producto"
+                            class="w-full h-full object-contain rounded-md bg-white">
+                        </div>
+
+                  </div>
+
+                  <div class="flex border-b border-gray-300 py-6 items-center">
+                      <div class="text-center w-20 mr-6">
+                          <p class="text-4xl font-light text-red-600">-1</p>
+                          <p class="text-xs uppercase text-gray-500">VENTA</p>
+                      </div>
+
+                      <div class="flex-1">
+                          <h3 class="font-semibold mb-2">Salida por Venta: Audífonos Inalámbricos Pro V2</h3>
+                          <p class="text-sm text-gray-700">
+                              Transacción: Ticket #00456. Usuario: Encargado.
+                          </p>
+                      </div>
+
+                      <div class="w-32 h-20 flex-shrink-0">
+                            <img 
+                                src="src/IMG/Audifonos.jpg"
+                                 alt="Imagen de Producto"
+                            class="w-full h-full object-contain rounded-md bg-white">
+                        </div>
+                  </div>
+                  
+                  <div class="flex py-6 items-center">
+                      <div class="text-center w-20 mr-6">
+                          <p class="text-4xl font-light text-yellow-600">-3</p>
+                          <p class="text-xs uppercase text-gray-500">AJUSTE</p>
+                      </div>
+
+                      <div class="flex-1">
+                          <h3 class="font-semibold mb-2">Ajuste de Stock: Resmas de Papel A4</h3>
+                          <p class="text-sm text-gray-700">
+                              Motivo: Inventario físico encontró faltantes.
+                          </p>
+                      </div>
+
+                      <div class="w-32 h-20 flex-shrink-0">
+                            <img 
+                                src="src/IMG/A4.webp"
+                                 alt="Imagen de Producto"
+                            class="w-full h-full object-contain rounded-md bg-white">
+                        </div>
+                  </div>
+              </section>
+
+
+
+
+              <section class="mt-10 mb-10">
+                <h2 class="text-xl font-semibold mb-4 text-gray-800">Rendimiento y Tendencias</h2>
+
+                <div class="grid grid-cols-2 gap-4 h-[400px] shadow-lg rounded-lg overflow-hidden">
+                    
+                    <section class="slider col-span-1 relative bg-white overflow-hidden" aria-label="Galería deslizante de rendimiento de métricas">
+                        <div class="slides h-full flex w-[300%] transition-transform duration-500 ease-in-out"> 
+                            
+                            <figure class="slide h-full relative bg-gray-50 w-1/3 flex-shrink-0">
+                                <div class="w-full h-full flex items-center justify-center p-4">
+                                    <div class="text-center text-gray-700">
+                                        <img src="src/IMG/Semanal.jpg"  class="w-full h-full object-cover">
+                                        
+                                    </div>
+                                </div>
+                                <div class="absolute inset-x-0 bottom-0 bg-red-600/90 p-4 text-white z-10">
+                                    <h4 class="font-bold text-lg leading-tight">SEMANAL</h4>
+                                    <p class="text-sm opacity-90">Tendencia: +8% respecto al período anterior</p>
+                                </div>
+                            </figure>
+                            
+                            <figure class="slide h-full relative bg-gray-50 w-1/3 flex-shrink-0">
+                                <div class="w-full h-full flex items-center justify-center p-4">
+                                    <div class="text-center text-gray-700">
+                                       <img src="src/IMG/Mensual.jpg"  class="w-full h-full object-cover">
+                                    
+                                     </div>
+                                </div>
+                                <div class="absolute inset-x-0 bottom-0 bg-orange-600/90 p-4 text-white z-10">
+                                    <h4 class="font-bold text-lg leading-tight">MENSUAL</h4>
+                                    <p class="text-sm opacity-90">Tendencia: +98% respecto al período anterior</p>
+                                </div>
+                            </figure>
+
+                            <figure class="slide h-full relative bg-gray-50 w-1/3 flex-shrink-0">
+                                <div class="w-full h-full flex items-center justify-center p-4">
+                                    <div class="text-center text-gray-700">
+                                    <img src="src/IMG/Anual.jpg"  class="w-full h-full object-cover">
+                                    </div>
+                                </div>
+                                <div class="absolute inset-x-0 bottom-0 bg-red-600/90 p-4 text-white z-10">
+                                    <h4 class="font-bold text-lg leading-tight">ANUAL</h4>
+                                    <p class="text-sm opacity-90">Tendencia: +1% respecto al período anterior</p>
+                                </div>
+                            </figure>
+                        </div>
+                        
+                        <div id="slider-dots" class="absolute bottom-20 left-4 flex gap-1 z-10">
+                            <div class="dot w-2 h-2 bg-white-300 rounded-full transition-colors duration-300"></div>
+                            <div class="dot w-2 h-2 bg-gray-300 rounded-full transition-colors duration-300"></div>
+                            <div class="dot w-2 h-2 bg-gray-300 rounded-full transition-colors duration-300"></div>
+                        </div>
+                        
+                        <nav class="slider-controls" aria-label="Controles del slider">
+                            <button class="prev absolute top-1/2 left-2 transform -translate-y-1/2 text-white text-2xl z-20 bg-black/30 rounded-full p-2 hover:bg-black/50 transition" aria-label="Anterior">‹</button>
+                            <button class="next absolute top-1/2 right-2 transform -translate-y-1/2 text-white text-2xl z-20 bg-black/30 rounded-full p-2 hover:bg-black/50 transition" aria-label="Siguiente">›</button>
+                        </nav>
+                    </section>
+                    
+                    <div class="col-span-1 flex flex-col gap-1"> 
+                        
+                        <article class="relative bg-gray-200 overflow-hidden flex-1">
+                            <img src="src/IMG/Paquete.avif" alt="Tarjeta Central" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-black/40 flex flex-col justify-end p-4 text-white">
+                                <h4 class="font-semibold text-base leading-tight">Todo lo que necesitas, en un solo paquete</h4>
+                                <span class="text-xs opacity-80">30 Jul 2025</span>
+                            </div>
+                        </article>
+
+                        <div class="flex gap-1 flex-1"> 
+                            
+                            <article class="relative bg-gray-200 overflow-hidden w-1/2">
+                                <img src="src/IMG/Tablet.avif" alt="Tarjeta Inferior Izq" class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-black/40 flex flex-col justify-end p-4 text-white">
+                                    <h4 class="font-semibold text-base leading-tight">Potencia y diversión en tu palma</h4>
+                                    <span class="text-xs opacity-80">30 Jul 2025</span>
+                                </div>
+                            </article>
+
+                            <article class="relative bg-gray-200 overflow-hidden w-1/2">
+                                <img src="src/IMG/Termos.webp" alt="Tarjeta Inferior Der" class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-black/40 flex flex-col justify-end p-4 text-white">
+                                    <h4 class="font-semibold text-base leading-tight">Bebida perfecta, siempre.</h4>
+                                    <span class="text-xs opacity-80">30 Jul 2025</span>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-10">
+
+                <div>
+                    
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="text-xl font-semibold">Ventas del Día (Hoy)</h2>
+                        <button id="ventasMenuBtn" class="p-2 rounded-full hover:bg-gray-200 transition">⋮</button>
+                    </div>
+
+                    <div id="ventasMenuOptions" class="hidden absolute right-4 top-14 bg-white shadow-xl border rounded-md w-40 z-20">
+                        <button class="w-full text-left px-4 py-2 hover:bg-gray-100 text-sm">Ver Detalle</button>
+                        <button class="w-full text-left px-4 py-2 hover:bg-gray-100 text-sm">Exportar Hoy</button>
+                    </div>
+
+                    <div class="border-b border-dashed border-gray-300 pb-4 mb-4">
+                        <h4 class="font-bold text-2xl text-green-700">$1,250.00 USD</h4>
+                        <p class="text-sm text-gray-500">Total de Ingresos por Venta</p>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <h4 class="font-semibold text-lg">10</h4>
+                            <p class="text-sm text-gray-700">Transacciones</p>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-lg">25</h4>
+                            <p class="text-sm text-gray-700">Unidades Vendidas</p>
+                        </div>
+                    </div>
+                </div>
+
+
+
+          <div>
+             <h1 class="text-lg font-semibold mb-3">Atajos Comunes</h1>
+             <div class="flex flex-col gap-11 text-sm text-gray-700">
+             <a class="underline hover:text-blue-600" href="productosAdmin.html">Añadir Nuevo Producto</a>
+             <a class="underline hover:text-blue-600" href="movimientosAdmin.html">Registrar Entrada de Compra</a>
+             <a class="underline hover:text-blue-600" href="reportesAdmin.html">Generar Reporte de Stock</a>
+             </div>
+          </div>
+                    
+                
+            </section>
+          </main>
+
+         <aside class="w-full lg:w-1/3 flex flex-col gap-6">
+
+            <div class="bg-white p-6 rounded shadow">
+                <h1 class="text-lg font-semibold mb-3">Estado General del Inventario</h1>
+                <div class="space-y-10 text-gray-700 text-sm">
+                    <p>Total de SKU Únicos: <span class="font-bold">450</span></p>
+                    <p>Valor Estimado en Stock: <span class="font-bold text-green-00">$15,500 USD</span></p>
+                    
+                </div>
+            </div>
+
+         
+            <article class="bg-white p-4 rounded-md shadow-inner col-span-1">
+                                <h3 class="text-lg font-semibold mb-4 text-gray-700">Top 5 de Rotación (Semana)</h3>
+                                <ol class="list-decimal ml-4 space-y-10 text-sm text-gray-700">
+                                    <li class="border-b pb-1">T-Shirt Algodón Blanca (M) - <span class="font-semibold text-green-600">Ventas: 45</span></li>
+                                    <li class="border-b pb-1">Audífonos Inalámbricos Pro V2 - <span class="font-semibold text-green-600">Ventas: 30</span></li>
+                                    <li class="border-b pb-1">Cable USB-C Reforzado (2m) - <span class="font-semibold text-green-600">Ventas: 22</span></li>
+                                    <li class="border-b pb-1">Libreta A5 de Piel - <span class="font-semibold text-green-600">Ventas: 18</span></li>
+                                    <li>Botella Térmica Deportiva - <span class="font-semibold text-green-600">Ventas: 15</span></li>
+                                </ol>
+                                <p class="text-xs text-gray-500 mt-4">Analice estos productos para proyecciones de compra.</p>
+            </article>
+
+
+         
+
+           <div class="bg-white p-6 rounded shadow flex-1 flex flex-col justify-between border-t-4 border-red-500">
+             <div>
+                <h3 class="text-xl font-bold mb-4 text-red-600">🚨 Alertas de Reabastecimiento</h3>
+                
+                <h4 class="text-lg font-semibold mb-3 text-red-700 border-t pt-4">Productos Críticos</h4>
+                <div class="space-y-3 text-sm mb-6">
+                    
+                    <div class="flex justify-between items-center text-gray-800 border-b pb-2">
+                        <span class="truncate pr-2">Placa Base Modelo X7</span>
+                        <span class="font-bold text-red-600 flex-shrink-0">Mínimo: 5</span>
+                    </div>
+
+                    <div class="flex justify-between items-center text-gray-800 border-b pb-2">
+                        <span class="truncate pr-2">Audífonos Inalámbricos Pro V2</span>
+                        <span class="font-bold text-red-600 flex-shrink-0">Mínimo: 20</span>
+                    </div>
+
+                    <div class="flex justify-between items-center text-gray-800">
+                        <span class="truncate pr-2">Bolígrafo de Tinta Gel</span>
+                        <span class="font-bold text-red-600 flex-shrink-0">Stock: 0</span> 
+                    </div>
+
+                </div>
+            </div>
+            
+            <div class="mt-auto flex flex-col gap-3 pt-4">
+                
+                <button type="button" class="flex items-center justify-center p-3 rounded-lg bg-red-600 text-white font-semibold hover:bg-red-700 transition shadow-md">
+                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H5a2 2 0 01-2-2v-4a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2z"></path></svg>
+                    Generar Reporte de Compras (PDF/CSV)
+                </button>
+
+                <a class="text-base text-blue-600 underline hover:text-blue-800 font-medium text-center" href="productosAdmin.html">
+                    Ver Productos Críticos en el Catálogo
+                </a>
+            </div>
+           </div>
+
+         </aside>
+      </div>
+
+    <footer class="bg-white border-t border-gray-300 py-8">
+        <div class="max-w-6xl mx-auto text-center text-sm text-gray-500">
+            © 2025 Inventario PRO. Todos los derechos reservados.
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- LÓGICA DEL CARRUSEL (Rendimiento) ---
+            const slidesContainer = document.querySelector('.slides');
+            const totalSlides = document.querySelectorAll('.slide').length;
+            const nextButton = document.querySelector('.next');
+            const prevButton = document.querySelector('.prev');
+            let currentIndex = 0;
+            let autoSlideInterval;
+
+            const updateSlider = () => {
+                // Controla la posición con CSS Transform
+                slidesContainer.style.transform = `translateX(-${currentIndex * (100 / totalSlides)}%)`;
+                
+                // Controla los puntos del slider con clases de Tailwind
+                document.querySelectorAll('.dot').forEach((dot, index) => {
+                    dot.classList.remove('bg-white');
+                    dot.classList.add('bg-gray-300');
+                    if (index === currentIndex) {
+                        dot.classList.add('bg-white');
+                        dot.classList.remove('bg-gray-300');
+                    }
+                });
+            };
+
+            const startAutoSlide = () => {
+                clearInterval(autoSlideInterval); 
+                autoSlideInterval = setInterval(() => {
+                    currentIndex = (currentIndex + 1) % totalSlides;
+                    updateSlider();
+                }, 4000); 
+            };
+            
+            const stopAutoSlide = () => {
+                clearInterval(autoSlideInterval);
+            };
+
+            nextButton.addEventListener('click', () => { stopAutoSlide(); currentIndex = (currentIndex + 1) % totalSlides; updateSlider(); startAutoSlide(); });
+            prevButton.addEventListener('click', () => { stopAutoSlide(); currentIndex = (currentIndex - 1 + totalSlides) % totalSlides; updateSlider(); startAutoSlide(); });
+            
+            updateSlider(); 
+            startAutoSlide();
+            
+            // --- LÓGICA DE MENÚS DESPLEGABLES (Ventas del Día) ---
+            const toggleMenu = (btnId, optionsId) => {
+                const btn = document.getElementById(btnId);
+                const options = document.getElementById(optionsId);
+
+                if (btn && options) {
+                    btn.addEventListener('click', (e) => {
+                        e.stopPropagation(); 
+                        options.classList.toggle('hidden');
+                    });
+                    
+                    document.addEventListener('click', (event) => {
+                        if (!options.contains(event.target) && !btn.contains(event.target)) {
+                            options.classList.add('hidden');
+                        }
+                    });
+                }
+            };
+            
+            toggleMenu('ventasMenuBtn', 'ventasMenuOptions');
+
+            // --- LÓGICA DEL MODAL DE REPORTES/NOTIFICACIONES (Tailwind Transitions) ---
+            const modal = document.getElementById('modalReporte');
+            const modalContent = document.getElementById('modalContent');
+            const abrirBtn = document.getElementById('abrirModalReporte');
+            const cerrarBtn = document.getElementById('cerrarModalReporte');
+            const contadorNotif = document.getElementById('notificacionContador');
+            const stockCriticoCount = document.getElementById('stockCriticoCount');
+
+            const ALERTAS_CRITICAS = 1; 
+
+            if (ALERTAS_CRITICAS > 0) {
+                contadorNotif.textContent = ALERTAS_CRITICAS;
+                contadorNotif.classList.remove('hidden');
+                stockCriticoCount.textContent = ALERTAS_CRITICAS;
+            } else {
+                contadorNotif.classList.add('hidden');
+            }
+
+            const openModal = () => {
+                modal.classList.remove('hidden');
+                
+                // Transición de entrada (usando clases de Tailwind)
+                setTimeout(() => {
+                    modalContent.classList.remove('scale-95', 'opacity-0');
+                    modalContent.classList.add('scale-100', 'opacity-100');
+                }, 10);
+            };
+
+            const closeModal = () => {
+                // Transición de salida (usando clases de Tailwind)
+                modalContent.classList.remove('scale-100', 'opacity-100');
+                modalContent.classList.add('scale-95', 'opacity-0');
+
+                // Ocultar modal después de la transición (300ms)
+                setTimeout(() => {
+                    modal.classList.add('hidden');
+                }, 300); 
+            };
+
+            // Event Listeners
+            abrirBtn.addEventListener('click', openModal);
+            cerrarBtn.addEventListener('click', closeModal);
+
+            // Cerrar si se hace clic fuera del contenido
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    closeModal();
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
